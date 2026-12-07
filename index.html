@@ -984,7 +984,7 @@
       <nav class="phase-tabs" id="phaseTabs">
         <button class="phase-tab active" data-tab="intro">Begrepp</button>
         <button class="phase-tab" data-tab="p1">1. Begrepp <span class="badge-pill" id="badge-p1">0/8</span></button>
-        <button class="phase-tab" data-tab="p2" disabled>🔒 2. Guidad <span class="badge-pill" id="badge-p2">0/6</span></button>
+        <button class="phase-tab" data-tab="p2" disabled>🔒 2. Guidad <span class="badge-pill" id="badge-p2">0/5</span></button>
         <button class="phase-tab" data-tab="p2b" disabled>🔒 2b. Avrundning (valfri)</button>
         <button class="phase-tab" data-tab="p3" disabled>🔒 3. Direkt <span class="badge-pill" id="badge-p3">0/6</span></button>
       </nav>
@@ -1136,7 +1136,7 @@
       /* =========================================================
          STATE & CONFIGURATION
       ========================================================= */
-      const PHASE_TARGETS = { p1: 8, p2: 6, p3: 6 };
+      const PHASE_TARGETS = { p1: 8, p2: 5, p3: 6 };
 
       /* Verified circle configurations where Omkrets and Area ALWAYS round
          in OPPOSITE directions (one UP, one DOWN) for both π = 3.14 and Math.PI */
@@ -1289,13 +1289,17 @@
 
       function pickFromDeck(phaseKey, subtypes) {
         if (!state.decks[phaseKey] || state.decks[phaseKey].length === 0) {
-          state.decks[phaseKey] = shuffle(subtypes.slice());
+          if (phaseKey === "p2") {
+            state.decks[phaseKey] = ["rect", "tri_int", "tri_ext", "circle_d", "circle_r"];
+          } else {
+            state.decks[phaseKey] = shuffle(subtypes.slice());
+          }
         }
         const recent = state.lastSubtypes[phaseKey];
         const lastOne = recent.length > 0 ? recent[recent.length - 1] : null;
 
         let idx = 0;
-        if (lastOne && state.decks[phaseKey].length > 1 && state.decks[phaseKey][0] === lastOne) {
+        if (phaseKey !== "p2" && lastOne && state.decks[phaseKey].length > 1 && state.decks[phaseKey][0] === lastOne) {
           const altIdx = state.decks[phaseKey].findIndex(s => s !== lastOne);
           if (altIdx !== -1) idx = altIdx;
         }
@@ -2093,6 +2097,7 @@
             traps: { b, h },
             stepO: {
               needsFormula: false,
+              calcRaw: ansO,
               formulaOptions: shuffle([
                 { html: "<span>Ingen formel på bladet</span>", correct: true },
                 { html: "<span>O = 2πr</span>", correct: false },
@@ -2144,6 +2149,7 @@
             traps: { b, h, s1, s2, forgotDiv2: b * h },
             stepO: {
               needsFormula: false,
+              calcRaw: ansO,
               formulaOptions: shuffle([
                 { html: "<span>Ingen formel på bladet</span>", correct: true },
                 { html: "<span>O = 2πr</span>", correct: false },
@@ -2198,6 +2204,7 @@
             traps: { b, h, s1, s2, forgotDiv2: b * h },
             stepO: {
               needsFormula: false,
+              calcRaw: ansO,
               formulaOptions: shuffle([
                 { html: "<span>Ingen formel på bladet</span>", correct: true },
                 { html: "<span>O = 2πr</span>", correct: false },
@@ -2761,7 +2768,7 @@
             return;
           }
 
-          const expectedRaw = stepData.calcRaw;
+          const expectedRaw = stepData.calcRaw ?? (isStepO ? p.ansO : p.ansA);
           // Accept either 3.14-based or Math.PI-based decimal output (or already rounded integer)
           const rawPi314 = p.isCircle
             ? (isStepO ? 3.14 * p.d : 3.14 * p.r * p.r)
@@ -3273,14 +3280,21 @@
           return;
         }
 
-        // Calculator keyboard support when open
-        if (calcPopover.classList.contains("open")) {
+        // Calculator keyboard support when open (only if user is NOT focused on an input box)
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        const isTypingInInput = activeTag === "INPUT" || activeTag === "TEXTAREA";
+        if (calcPopover.classList.contains("open") && !isTypingInInput) {
           if (/^[0-9]$/.test(e.key)) { e.preventDefault(); handleCalcKey(e.key); return; }
           if (e.key === "," || e.key === ".") { e.preventDefault(); handleCalcKey(","); return; }
           if (["+", "-", "*", "/"].includes(e.key)) { e.preventDefault(); handleCalcKey(e.key); return; }
           if (e.key === "Backspace") { e.preventDefault(); handleCalcKey("BS"); return; }
           if (e.key === "Escape") { calcPopover.classList.remove("open"); btnCalc.classList.remove("active"); return; }
           if (e.key === "Enter") { e.preventDefault(); handleCalcKey("="); return; }
+        }
+        if (calcPopover.classList.contains("open") && e.key === "Escape") {
+          calcPopover.classList.remove("open");
+          btnCalc.classList.remove("active");
+          return;
         }
 
         // Number hotkeys 1-2 in Phase 1 MCQ
