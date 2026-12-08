@@ -301,6 +301,16 @@
       padding: 2px 4px 0;
     }
 
+    .math-formula {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .math-formula var {
+      font-style: italic;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+    }
+
     /* Calculator Popover */
     .calc-display {
       width: 100%;
@@ -361,6 +371,7 @@
     /* Main Workspace Container */
     main {
       flex: 1;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -385,12 +396,14 @@
     .visual-pane {
       background: var(--bg-subtle);
       border-right: 1px solid var(--border);
-      padding: 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
+      min-height: 0;
       overflow: hidden;
+      gap: 6px;
     }
 
     .visual-header {
@@ -399,7 +412,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: 32px;
+      min-height: 28px;
+      flex-shrink: 0;
     }
 
     .visual-title {
@@ -410,6 +424,7 @@
 
     .svg-stage {
       flex: 1;
+      min-height: 0;
       width: 100%;
       display: flex;
       align-items: center;
@@ -420,7 +435,9 @@
     .svg-stage svg {
       width: 100%;
       height: 100%;
-      max-height: 440px;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
     }
 
     /* Interactive Diagram Hit Zones in Phase 1 */
@@ -433,11 +450,12 @@
     }
 
     .visual-caption {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-main);
       text-align: center;
-      min-height: 1.4rem;
+      min-height: 1.35rem;
+      flex-shrink: 0;
     }
 
     .work-pane {
@@ -445,77 +463,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
       overflow-y: auto;
       gap: 10px;
-    }
-
-    /* Intro Sandbox Controls */
-    .seg-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .seg-btn {
-      flex: 1;
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .seg-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .slider-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .slider-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .val-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .val-table th, .val-table td {
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    .val-table th {
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      font-weight: 700;
-      width: 46%;
-    }
-    .val-table td {
-      font-weight: 700;
     }
 
     /* Step Progress Pill inside Prompt */
@@ -629,6 +579,181 @@
       flex-shrink: 0;
     }
 
+    /* Phase 1 Multi-Select Unit Grid */
+    .unit-multi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .unit-multi-btn {
+      padding: 14px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .unit-multi-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .unit-multi-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .unit-multi-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .unit-multi-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .unit-check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Phase 2 Summary Step-Ordering UI */
+    .order-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .order-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 42px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-subtle);
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .order-slot.filled {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--bg-card);
+    }
+    .order-slot.locked {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .order-slot.wrong {
+      border-style: solid;
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .slot-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .order-slot.locked .slot-left {
+      cursor: default;
+    }
+    .slot-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: var(--text-main);
+    }
+    .order-slot.locked .slot-num {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .slot-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .slot-placeholder {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .slot-arrows {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .slot-arrow-btn {
+      padding: 2px 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .slot-arrow-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .slot-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .step-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .bank-chip {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.25;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .bank-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     /* Phase 2 Formula Gate (Skolverket Style) */
     .gate-section {
       display: flex;
@@ -692,6 +817,16 @@
     .work-box.done-box {
       border-color: var(--success);
       background: var(--success-soft);
+    }
+    .work-box.scaffold-box {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .formula-confirmed-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .input-row {
       display: flex;
@@ -847,6 +982,33 @@
       line-height: 1.35;
     }
 
+    /* Worked Example Card for Phase 2 Step-Ordering Summary */
+    .example-summary-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .example-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .example-step-row.revealed {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
     /* Feedback & Milestone Banners */
     .feedback-banner {
       padding: 9px 13px;
@@ -982,9 +1144,8 @@
 
     <div class="nav-group">
       <nav class="phase-tabs" id="phaseTabs">
-        <button class="phase-tab active" data-tab="intro">Begrepp</button>
-        <button class="phase-tab" data-tab="p1">1. Begrepp <span class="badge-pill" id="badge-p1">0/8</span></button>
-        <button class="phase-tab" data-tab="p2" disabled>🔒 2. Guidad <span class="badge-pill" id="badge-p2">0/5</span></button>
+        <button class="phase-tab active" data-tab="p1">1. Begrepp <span class="badge-pill" id="badge-p1">0/8</span></button>
+        <button class="phase-tab" data-tab="p2" disabled>🔒 2. Guidad <span class="badge-pill" id="badge-p2">0/6</span></button>
         <button class="phase-tab" data-tab="p2b" disabled>🔒 2b. Avrundning (valfri)</button>
         <button class="phase-tab" data-tab="p3" disabled>🔒 3. Direkt <span class="badge-pill" id="badge-p3">0/6</span></button>
       </nav>
@@ -1105,7 +1266,7 @@
       <!-- Left Column: Visual Aid -->
       <section class="visual-pane">
         <div class="visual-header">
-          <span class="visual-title" id="visualHeaderLabel">Interaktiv modell</span>
+          <span class="visual-title" id="visualHeaderLabel">1. Begrepp</span>
           <div id="visualControls"></div>
         </div>
         <div class="svg-stage" id="svgStage"></div>
@@ -1136,22 +1297,27 @@
       /* =========================================================
          STATE & CONFIGURATION
       ========================================================= */
-      const PHASE_TARGETS = { p1: 8, p2: 5, p3: 6 };
+      const PHASE_TARGETS = { p1: 8, p2: 6, p3: 6 };
 
-      /* Verified circle configurations where Omkrets and Area ALWAYS round
+      const FORMULA_ORDER_STEPS = [
+        { id: 0, text: "Välj rätt formel", example: "A = πr²" },
+        { id: 1, text: "Ersätt varje variabel i formeln med motsvarande mått", example: "A = π · 5²" },
+        { id: 2, text: "Beräkna svaret", example: "78,54" },
+        { id: 3, text: "Avrunda vid behov", example: "79" },
+        { id: 4, text: "Lägg till rätt enhet till svaret", example: "79 cm²" }
+      ];
+
+      /* Clean whole-number radii for the start of Phase 2 (gives even integer diameters) */
+      const WHOLE_CIRCLE_RADII = [3, 4, 5, 6, 8, 9, 12];
+
+      /* Full verified pool where Omkrets and Area ALWAYS round
          in OPPOSITE directions (one UP, one DOWN) for both π = 3.14 and Math.PI */
-      const OPPOSITE_CIRCLE_CONFIGS = [
-        { r: 3,   d: 6 },   // O ≈ 18.85 (UP -> 19),   A ≈ 28.27 (DOWN -> 28)
-        { r: 5,   d: 10 },  // O ≈ 31.42 (DOWN -> 31), A ≈ 78.54 (UP -> 79)
-        { r: 6,   d: 12 },  // O ≈ 37.70 (UP -> 38),   A ≈ 113.10 (DOWN -> 113)
-        { r: 9,   d: 18 },  // O ≈ 56.55 (UP -> 57),   A ≈ 254.47 (DOWN -> 254)
-        { r: 4.5, d: 9 },   // O ≈ 28.27 (DOWN -> 28), A ≈ 63.62 (UP -> 64)
-        { r: 5.5, d: 11 },  // O ≈ 34.56 (UP -> 35),   A ≈ 95.03 (DOWN -> 95)
-        { r: 6.5, d: 13 }   // O ≈ 40.84 (UP -> 41),   A ≈ 132.73 (DOWN -> 133)
+      const OPPOSITE_CIRCLE_RADII = [
+        2.5, 3, 4.5, 5, 5.5, 6, 6.5, 7.5, 8.5, 9, 10.5, 11.5, 12, 13.5, 14.5
       ];
 
       const state = {
-        activeTab: "intro",
+        activeTab: "p1",
         darkMode: false,
         teacherMode: false,
         progress: { p1: 0, p2: 0, p2b: 0, p3: 0 },
@@ -1160,39 +1326,48 @@
         lockRemaining: 0,
         lockInterval: null,
 
-        // Intro sandbox state
-        intro: {
-          shape: "rect", // rect | tri | circle
-          mode: "area",  // perim | area
-          after: false,
-          b: 6,
-          h: 4,
-          r: 3
-        },
-
-        // Phase 1 state (~50/50 click vs MCQ, max 2 same answers in a row)
+        // Phase 1 state: structured 6-card deck ensuring every question type & concept appears
+        // without repeating the same mode or exact question back-to-back
         p1: {
           deck: [],
           lastAnswers: [],
-          lastMode: "mcq"
+          lastMode: null,
+          lastPromptKey: null,
+          selectedUnits: []
         },
 
         // Phase 2 & Phase 3 state
         decks: { p2: [], p3: [] },
         lastSubtypes: { p2: [], p3: [] },
+        recentDims: {
+          rect: [],
+          tri_int: [],
+          tri_ext: [],
+          circle: []
+        },
+        p2CircleCount: 0,
         problem: null,
         subStep: "O", // "O" (Omkrets first) -> "A" (Area second)
         solved: false,
 
         // Guided sub-step state inside Phase 2
         guided: {
-          stage: "formula", // "radius" | "formula" | "subst" | "calc" | "round"
+          stage: "formula", // "radius" | "formula" | "subst" | "subst_b" | "subst_h" | "subst_c" | "calc" | "round"
           selectedFormula: null,
           substText: "",
+          substScaffoldUsed: false,
           calcRawVal: null,
           calcUnit: "",
           showPosHelper: false,
           roundingStruggle: false
+        },
+
+        // Phase 2 Question 6 (Step-ordering summary) state
+        p2Order: {
+          slots: [null, null, null, null, null],
+          locked: [false, false, false, false, false],
+          wrong: [false, false, false, false, false],
+          bank: []
         },
 
         // Direct phase state (Phase 3)
@@ -1223,7 +1398,7 @@
       };
 
       /* =========================================================
-         SKOLVERKET MINI-DIAGRAMS
+         SKOLVERKET MINI-DIAGRAMS & FORMULA LABELS
       ========================================================= */
       const SK_DIAG_TRI = `<svg viewBox="0 0 110 62" width="88" height="48">
         <polygon points="12,50 98,50 68,10" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -1250,8 +1425,23 @@
         <text x="68" y="27" fill="currentColor" font-size="11" font-style="italic">r</text>
       </svg>`;
 
+      const FORMULA_LABELS = {
+        none: `<span>Ingen formel på bladet</span>`,
+        rectA: `<span class="math-formula"><var>A</var> = <var>b</var><var>h</var></span>`,
+        triA: `<span class="math-formula"><var>A</var> = <span class="frac"><span class="frac-top"><var>b</var><var>h</var></span><span class="frac-bot">2</span></span></span>`,
+        circAr: `<span class="math-formula"><var>A</var> = π<var>r</var>²</span>`,
+        circOr: `<span class="math-formula"><var>O</var> = 2π<var>r</var></span>`,
+        circOd: `<span class="math-formula"><var>O</var> = π<var>d</var></span>`
+      };
+
+      function renderFormulaLabel(formulaOpt) {
+        if (!formulaOpt) return "";
+        if (formulaOpt.labelHtml) return formulaOpt.labelHtml;
+        return formulaOpt.html.replace(/<svg[\s\S]*?<\/svg>/gi, "").trim();
+      }
+
       /* =========================================================
-         UTILITIES
+         UTILITIES & DYNAMIC SHAPE GENERATORS
       ========================================================= */
       function fmt(num, decimals) {
         if (decimals === undefined) {
@@ -1285,6 +1475,120 @@
 
       function approxEq(a, b, tol) {
         return Math.abs(a - b) <= (tol || 0.15);
+      }
+
+      function rememberDim(category, key) {
+        const list = state.recentDims[category];
+        list.push(key);
+        if (list.length > 5) list.shift();
+      }
+
+      function hasAllDistinctValues(vals) {
+        return new Set(vals).size === vals.length;
+      }
+
+      function generateDynamicRectangle() {
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const b = randInt(4, 12);
+          const h = randInt(2, 9);
+          if (b === h) continue;
+          const key = `${b}x${h}`;
+          if (!state.recentDims.rect.includes(key) || attempt > 25) {
+            rememberDim("rect", key);
+            return { b, h };
+          }
+        }
+        return { b: 8, h: 5 };
+      }
+
+      /* Generates an acute/internal-altitude triangle where b, h, s1, s2 are
+         ALL FOUR STRICTLY DISTINCT positive integers and satisfy geometry rules */
+      function generateDynamicAcuteTriangle() {
+        const candidates = [];
+        for (let b = 6; b <= 14; b += 2) {
+          for (let h = 3; h <= 9; h++) {
+            if (b === h) continue;
+            for (let s1 = h + 1; s1 <= h + 5; s1++) {
+              for (let s2 = h + 1; s2 <= h + 5; s2++) {
+                if (!hasAllDistinctValues([b, h, s1, s2])) continue;
+                if (s1 + s2 <= b + 1 || b + s1 <= s2 + 1 || b + s2 <= s1 + 1) continue;
+                const d1 = Math.sqrt(s1 * s1 - h * h);
+                const d2 = Math.sqrt(s2 * s2 - h * h);
+                if (d1 > 1.0 && d2 > 1.0 && Math.abs((d1 + d2) - b) <= 2.2) {
+                  candidates.push({ b, h, s1, s2, d1, d2 });
+                }
+              }
+            }
+          }
+        }
+        const shuffled = shuffle(candidates);
+        for (let i = 0; i < shuffled.length; i++) {
+          const c = shuffled[i];
+          const key = `${c.b}-${c.h}-${c.s1}-${c.s2}`;
+          if (!state.recentDims.tri_int.includes(key)) {
+            rememberDim("tri_int", key);
+            return c;
+          }
+        }
+        const fallback = shuffled[0] || { b: 10, h: 4, s1: 7, s2: 6, d1: 5.7, d2: 4.5 };
+        rememberDim("tri_int", `${fallback.b}-${fallback.h}-${fallback.s1}-${fallback.s2}`);
+        return fallback;
+      }
+
+      /* Generates an obtuse/external-altitude triangle where b, h, s1, s2 are
+         ALL FOUR STRICTLY DISTINCT positive integers and satisfy geometry rules */
+      function generateDynamicObtuseTriangle() {
+        const candidates = [];
+        for (let b = 4; b <= 10; b++) {
+          for (let h = 3; h <= 8; h++) {
+            if (b === h) continue;
+            for (let ext = 2; ext <= 6; ext++) {
+              const s2Ideal = Math.hypot(ext, h);
+              const s1Ideal = Math.hypot(b + ext, h);
+              const s2 = Math.round(s2Ideal);
+              const s1 = Math.round(s1Ideal);
+              if (Math.abs(s2 - s2Ideal) > 0.38 || Math.abs(s1 - s1Ideal) > 0.38) continue;
+              if (s2 <= h || s1 <= s2) continue;
+              if (!hasAllDistinctValues([b, h, s1, s2])) continue;
+              if (b + s2 <= s1 + 0.5) continue;
+              candidates.push({ b, h, s1, s2, ext });
+            }
+          }
+        }
+        const shuffled = shuffle(candidates);
+        for (let i = 0; i < shuffled.length; i++) {
+          const c = shuffled[i];
+          const key = `${c.b}-${c.h}-${c.s1}-${c.s2}`;
+          if (!state.recentDims.tri_ext.includes(key)) {
+            rememberDim("tri_ext", key);
+            return c;
+          }
+        }
+        const fallback = shuffled[0] || { b: 5, h: 4, s1: 9, s2: 6, ext: 4 };
+        rememberDim("tri_ext", `${fallback.b}-${fallback.h}-${fallback.s1}-${fallback.s2}`);
+        return fallback;
+      }
+
+      function generateDynamicCircle(phaseKey) {
+        let basePool = OPPOSITE_CIRCLE_RADII;
+        if (phaseKey === "p2") {
+          state.p2CircleCount++;
+          // First 2 circle problems in Phase 2 use clean whole-number radii & even diameters
+          if (state.p2CircleCount <= 2) {
+            basePool = WHOLE_CIRCLE_RADII;
+          }
+        }
+        const pool = shuffle(basePool);
+        for (let i = 0; i < pool.length; i++) {
+          const r = pool[i];
+          if (!state.recentDims.circle.includes(r)) {
+            rememberDim("circle", r);
+            return { r, d: r * 2 };
+          }
+        }
+        const r = pool[0];
+        rememberDim("circle", r);
+        return { r, d: r * 2 };
       }
 
       function pickFromDeck(phaseKey, subtypes) {
@@ -1330,21 +1634,19 @@
         document.querySelectorAll(".phase-tab").forEach(btn => {
           const tab = btn.dataset.tab;
           btn.classList.toggle("active", tab === state.activeTab);
-          if (tab !== "intro") {
-            const isUnlocked = state.teacherMode || state.unlocked[tab];
-            btn.disabled = !isUnlocked;
+          const isUnlocked = state.teacherMode || state.unlocked[tab];
+          btn.disabled = !isUnlocked;
 
-            if (tab === "p2b") {
-              const prefix = isUnlocked ? "" : "🔒 ";
-              const countStr = state.progress.p2b > 0 ? ` <span class="badge-pill">${state.progress.p2b}</span>` : "";
-              btn.innerHTML = `${prefix}2b. Avrundning (valfri)${countStr}`;
-            } else {
-              const target = PHASE_TARGETS[tab];
-              const done = state.progress[tab];
-              const labelMap = { p1: "1. Begrepp", p2: "2. Guidad", p3: "3. Direkt" };
-              const prefix = done >= target ? "✓ " : (isUnlocked ? "" : "🔒 ");
-              btn.innerHTML = `${prefix}${labelMap[tab]} <span class="badge-pill">${done}/${target}</span>`;
-            }
+          if (tab === "p2b") {
+            const prefix = isUnlocked ? "" : "🔒 ";
+            const countStr = state.progress.p2b > 0 ? ` <span class="badge-pill">${state.progress.p2b}</span>` : "";
+            btn.innerHTML = `${prefix}2b. Avrundning (valfri)${countStr}`;
+          } else {
+            const target = PHASE_TARGETS[tab];
+            const done = state.progress[tab];
+            const labelMap = { p1: "1. Begrepp", p2: "2. Guidad", p3: "3. Direkt" };
+            const prefix = done >= target ? "✓ " : (isUnlocked ? "" : "🔒 ");
+            btn.innerHTML = `${prefix}${labelMap[tab]} <span class="badge-pill">${done}/${target}</span>`;
           }
         });
       }
@@ -1486,7 +1788,6 @@
         const d3 = Number(decStr[2] || 0);
 
         const roundsUp = d1 >= 5;
-        const roundedInt = roundsUp ? intPart + 1 : intPart;
 
         const cols = [];
         if (intPart >= 100) {
@@ -1533,266 +1834,103 @@
       }
 
       /* =========================================================
-         LANDING PAGE ("Begrepp") VISUAL & WORKSPACE
+         PHASE 1: 1. BEGREPP
+         Structured 6-card deck ensuring every question type (click, mcq, units)
+         and both concepts (Area, Omkrets) appear without back-to-back repeats
       ========================================================= */
-      function renderIntroVisual() {
-        const { shape, mode, after, b, h, r } = state.intro;
-        visualHeaderLabel.textContent = "Interaktiv modell";
-        visualControls.innerHTML = `
-          <button class="tool-btn" id="btnToggleAfter" type="button">
-            ${after ? "↺ Visa före" : "▶ Spela upp efter"}
-          </button>
-        `;
-        document.getElementById("btnToggleAfter").addEventListener("click", () => {
-          state.intro.after = !state.intro.after;
-          renderIntroVisual();
-        });
-
-        let svg = `<svg viewBox="0 0 420 340">`;
-
-        if (shape === "rect") {
-          const scale = 28;
-          const w = b * scale;
-          const ht = h * scale;
-          const x0 = (420 - w) / 2;
-          const y0 = after && mode === "perim" ? 45 : (310 - ht) / 2;
-
-          if (mode === "area" && after) {
-            for (let gx = 0; gx < b; gx++) {
-              for (let gy = 0; gy < h; gy++) {
-                svg += `<rect x="${x0 + gx * scale}" y="${y0 + gy * scale}" width="${scale}" height="${scale}"
-                  fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="1.2" />`;
-              }
-            }
-          }
-
-          svg += `<rect x="${x0}" y="${y0}" width="${w}" height="${ht}"
-            fill="${mode === "area" && after ? "none" : "var(--shape-fill)"}"
-            stroke="${mode === "perim" ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
-            stroke-width="${mode === "perim" ? "4.5" : "2.5"}" />`;
-
-          svg += `<text x="${x0 + w / 2}" y="${y0 + ht + 22}" text-anchor="middle" fill="var(--text-main)" font-size="16" font-weight="700">${b} cm</text>`;
-          svg += `<text x="${x0 - 14}" y="${y0 + ht / 2 + 5}" text-anchor="end" fill="var(--text-main)" font-size="16" font-weight="700">${h} cm</text>`;
-
-          if (mode === "perim" && after) {
-            const perim = 2 * (b + h);
-            const lineY = 265;
-            const totalW = 340;
-            const startX = 40;
-            const segs = [b, h, b, h];
-            let curX = startX;
-            segs.forEach((seg, idx) => {
-              const segW = (seg / perim) * totalW;
-              svg += `<line x1="${curX}" y1="${lineY}" x2="${curX + segW}" y2="${lineY}" stroke="var(--perim-stroke)" stroke-width="5" />`;
-              svg += `<circle cx="${curX}" cy="${lineY}" r="4" fill="var(--text-main)" />`;
-              svg += `<text x="${curX + segW / 2}" y="${lineY - 10}" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="700">${seg}</text>`;
-              if (idx === 3) {
-                svg += `<circle cx="${curX + segW}" cy="${lineY}" r="4" fill="var(--text-main)" />`;
-              }
-              curX += segW;
-            });
-            svg += `<text x="210" y="${lineY + 26}" text-anchor="middle" fill="var(--perim-stroke)" font-size="16" font-weight="700">Total sträcka = ${perim} cm</text>`;
-          }
-
-          visualCaption.textContent = mode === "perim"
-            ? `Omkrets = ${b} + ${h} + ${b} + ${h} = ${2 * (b + h)} cm`
-            : `Area = ${b} · ${h} = ${b * h} cm² (antal rutor à 1 cm²)`;
-
-        } else if (shape === "tri") {
-          const scale = 28;
-          const w = b * scale;
-          const ht = h * scale;
-          const x0 = (420 - w) / 2;
-          const y0 = after && mode === "perim" ? 45 : (310 - ht) / 2;
-          const topX = x0 + w * 0.35;
-
-          if (mode === "area" && after) {
-            svg += `<rect x="${x0}" y="${y0}" width="${w}" height="${ht}"
-              fill="var(--area-fill)" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 4" />`;
-            svg += `<text x="${x0 + w - 8}" y="${y0 + 20}" text-anchor="end" fill="var(--text-muted)" font-size="14" font-weight="700">Hela rektangeln = ${b * h} cm²</text>`;
-          }
-
-          svg += `<polygon points="${x0},${y0 + ht} ${x0 + w},${y0 + ht} ${topX},${y0}"
-            fill="var(--shape-fill)"
-            stroke="${mode === "perim" ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
-            stroke-width="${mode === "perim" ? "4.5" : "2.5"}" />`;
-
-          svg += `<line x1="${topX}" y1="${y0}" x2="${topX}" y2="${y0 + ht}" stroke="var(--text-main)" stroke-width="2" stroke-dasharray="5 4" />`;
-          svg += `<polyline points="${topX},${y0 + ht - 10} ${topX + 10},${y0 + ht - 10} ${topX + 10},${y0 + ht}" fill="none" stroke="var(--text-main)" stroke-width="1.8" />`;
-
-          const s1 = Math.round(Math.hypot(topX - x0, ht) / scale * 10) / 10;
-          const s2 = Math.round(Math.hypot(x0 + w - topX, ht) / scale * 10) / 10;
-
-          svg += `<text x="${x0 + w / 2}" y="${y0 + ht + 22}" text-anchor="middle" fill="var(--text-main)" font-size="16" font-weight="700">b = ${b} cm</text>`;
-          svg += `<text x="${topX + 8}" y="${y0 + ht / 2}" fill="var(--text-main)" font-size="15" font-weight="700">h = ${h} cm</text>`;
-
-          if (mode === "perim") {
-            svg += `<text x="${(x0 + topX) / 2 - 12}" y="${y0 + ht / 2}" text-anchor="end" fill="var(--perim-stroke)" font-size="14" font-weight="700">${fmt(s1)}</text>`;
-            svg += `<text x="${(x0 + w + topX) / 2 + 12}" y="${y0 + ht / 2}" text-anchor="start" fill="var(--perim-stroke)" font-size="14" font-weight="700">${fmt(s2)}</text>`;
-          }
-
-          if (mode === "perim" && after) {
-            const perim = Math.round((b + s1 + s2) * 10) / 10;
-            const lineY = 265;
-            svg += `<line x1="50" y1="${lineY}" x2="370" y2="${lineY}" stroke="var(--perim-stroke)" stroke-width="5" />`;
-            svg += `<text x="210" y="${lineY + 26}" text-anchor="middle" fill="var(--perim-stroke)" font-size="16" font-weight="700">O = ${b} + ${fmt(s1)} + ${fmt(s2)} = ${fmt(perim)} cm</text>`;
-          }
-
-          const triArea = (b * h) / 2;
-          visualCaption.textContent = mode === "perim"
-            ? `Omkrets = summan av de tre yttre sidorna`
-            : `Area = (${b} · ${h}) / 2 = ${fmt(triArea)} cm² (halva rektangeln)`;
-
-        } else {
-          const scale = 22;
-          const radPx = r * scale;
-          const cx = 210;
-          const cy = after && mode === "perim" ? 130 : 165;
-          const d = r * 2;
-          const perim = Math.round(3.14 * d * 10) / 10;
-          const area = Math.round(3.14 * r * r * 10) / 10;
-
-          svg += `<circle cx="${cx}" cy="${cy}" r="${radPx}"
-            fill="${mode === "area" && after ? "var(--area-fill)" : "var(--shape-fill)"}"
-            stroke="${mode === "perim" ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
-            stroke-width="${mode === "perim" ? "4.5" : "2.5"}" />`;
-
-          svg += `<line x1="${cx}" y1="${cy}" x2="${cx + radPx}" y2="${cy}" stroke="var(--text-main)" stroke-width="2.5" />`;
-          svg += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--text-main)" />`;
-          svg += `<text x="${cx + radPx / 2}" y="${cy - 8}" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700">r = ${r} cm</text>`;
-          svg += `<text x="${cx}" y="${cy + radPx + 22}" text-anchor="middle" fill="var(--text-muted)" font-size="14" font-weight="700">d = ${d} cm</text>`;
-
-          if (mode === "perim" && after) {
-            const lineY = 278;
-            svg += `<line x1="45" y1="${lineY}" x2="375" y2="${lineY}" stroke="var(--perim-stroke)" stroke-width="5" />`;
-            svg += `<text x="210" y="${lineY + 25}" text-anchor="middle" fill="var(--perim-stroke)" font-size="16" font-weight="700">Utvecklad omkrets: π · ${d} ≈ ${fmt(perim)} cm</text>`;
-          }
-
-          visualCaption.textContent = mode === "perim"
-            ? `Omkrets ≈ 3,14 · ${d} = ${fmt(perim)} cm`
-            : `Area ≈ 3,14 · ${r}² = ${fmt(area)} cm²`;
+      function nextPhase1Card() {
+        if (state.p1.deck.length === 0) {
+          state.p1.deck = shuffle([
+            { mode: "click", targetConcept: "Area" },
+            { mode: "click", targetConcept: "Omkrets" },
+            { mode: "mcq", targetConcept: "Area" },
+            { mode: "mcq", targetConcept: "Omkrets" },
+            { mode: "units", targetConcept: "Area" },
+            { mode: "units", targetConcept: "Omkrets" }
+          ]);
         }
 
-        svg += `</svg>`;
-        svgStage.innerHTML = svg;
-      }
-
-      function renderIntroWorkspace() {
-        const { shape, mode, b, h, r } = state.intro;
-        renderIntroVisual();
-
-        const perimVal = shape === "rect"
-          ? `${2 * (b + h)} cm`
-          : shape === "tri"
-            ? `${fmt(b + Math.round(Math.hypot(b * 0.35, h) * 10) / 10 + Math.round(Math.hypot(b * 0.65, h) * 10) / 10)} cm`
-            : `≈ ${fmt(Math.round(3.14 * 2 * r * 10) / 10)} cm`;
-
-        const areaVal = shape === "rect"
-          ? `${b * h} cm²`
-          : shape === "tri"
-            ? `${fmt((b * h) / 2)} cm²`
-            : `≈ ${fmt(Math.round(3.14 * r * r * 10) / 10)} cm²`;
-
-        const slidersHtml = shape === "circle"
-          ? `<div class="slider-row">
-               <span>Radie (r): <strong>${r} cm</strong> (d = ${r * 2} cm)</span>
-               <input type="range" id="slR" min="2" max="6" step="1" value="${r}" />
-             </div>`
-          : `<div class="slider-row">
-               <span>Bas (b): <strong>${b} cm</strong></span>
-               <input type="range" id="slB" min="2" max="10" step="1" value="${b}" />
-             </div>
-             <div class="slider-row">
-               <span>Höjd (h): <strong>${h} cm</strong></span>
-               <input type="range" id="slH" min="2" max="8" step="1" value="${h}" />
-             </div>`;
-
-        workPane.innerHTML = `
-          <div>
-            <div class="prompt-card" style="margin-bottom:10px;">
-              <p class="prompt-main">Utforska skillnaden mellan omkrets och area</p>
-              <p class="prompt-sub">Välj figur och begrepp. Klicka på <strong>Spela upp efter</strong> i figuren till vänster.</p>
-            </div>
-
-            <div class="seg-row" style="margin-bottom:8px;">
-              <button class="seg-btn ${shape === "rect" ? "active" : ""}" data-shape="rect" type="button">Rektangel</button>
-              <button class="seg-btn ${shape === "tri" ? "active" : ""}" data-shape="tri" type="button">Triangel</button>
-              <button class="seg-btn ${shape === "circle" ? "active" : ""}" data-shape="circle" type="button">Cirkel</button>
-            </div>
-
-            <div class="seg-row" style="margin-bottom:10px;">
-              <button class="seg-btn ${mode === "perim" ? "active" : ""}" data-mode="perim" type="button">Omkrets (sträckan runt om)</button>
-              <button class="seg-btn ${mode === "area" ? "active" : ""}" data-mode="area" type="button">Area (ytan inuti)</button>
-            </div>
-
-            <div class="slider-box" style="margin-bottom:10px;">
-              ${slidersHtml}
-            </div>
-
-            <table class="val-table">
-              <tr><th>Omkrets (O) – enhet: cm</th><td>${perimVal}</td></tr>
-              <tr><th>Area (A) – enhet: cm²</th><td>${areaVal}</td></tr>
-            </table>
-          </div>
-
-          <div class="action-bar">
-            <button class="primary-btn" id="btnStartP1" type="button">Börja träna (1. Begrepp) →</button>
-          </div>
-        `;
-
-        workPane.querySelectorAll("[data-shape]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.intro.shape = btn.dataset.shape;
-            state.intro.after = false;
-            renderIntroWorkspace();
-          });
-        });
-
-        workPane.querySelectorAll("[data-mode]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.intro.mode = btn.dataset.mode;
-            state.intro.after = false;
-            renderIntroWorkspace();
-          });
-        });
-
-        const slB = document.getElementById("slB");
-        if (slB) slB.addEventListener("input", () => { state.intro.b = Number(slB.value); renderIntroWorkspace(); });
-        const slH = document.getElementById("slH");
-        if (slH) slH.addEventListener("input", () => { state.intro.h = Number(slH.value); renderIntroWorkspace(); });
-        const slR = document.getElementById("slR");
-        if (slR) slR.addEventListener("input", () => { state.intro.r = Number(slR.value); renderIntroWorkspace(); });
-
-        document.getElementById("btnStartP1").addEventListener("click", () => switchTab("p1"));
-      }
-
-      /* =========================================================
-         PHASE 1: 1. BEGREPP (~50/50 Click-on-Diagram vs Fixed Alphabetical MCQ)
-         Cap: NO MORE THAN 2 consecutive identical answers ("Area" / "Omkrets")
-      ========================================================= */
-      function nextPhase1TargetConcept() {
         const hist = state.p1.lastAnswers;
-        if (hist.length >= 2 && hist[hist.length - 1] === hist[hist.length - 2]) {
-          const forced = hist[hist.length - 1] === "Area" ? "Omkrets" : "Area";
-          hist.push(forced);
-          return forced;
+        const lastMode = state.p1.lastMode;
+        const twoSameConcept = hist.length >= 2 && hist[hist.length - 1] === hist[hist.length - 2];
+        const forbiddenConcept = twoSameConcept ? hist[hist.length - 1] : null;
+
+        let idx = state.p1.deck.findIndex(
+          c => c.mode !== lastMode && c.targetConcept !== forbiddenConcept
+        );
+        if (idx === -1) {
+          idx = state.p1.deck.findIndex(c => c.mode !== lastMode);
         }
-        const chosen = Math.random() < 0.5 ? "Area" : "Omkrets";
-        hist.push(chosen);
+        if (idx === -1) {
+          idx = state.p1.deck.findIndex(c => c.targetConcept !== forbiddenConcept);
+        }
+        if (idx === -1) {
+          idx = 0;
+        }
+
+        const chosen = state.p1.deck.splice(idx, 1)[0];
+        state.p1.lastMode = chosen.mode;
+        hist.push(chosen.targetConcept);
         return chosen;
       }
 
       function buildPhase1Problem() {
-        const targetConcept = nextPhase1TargetConcept(); // "Area" or "Omkrets"
-        // ~50/50 toggle between click-on-diagram and multiple-choice
-        const isClickTask = state.p1.lastMode === "mcq"
-          ? (Math.random() < 0.65)
-          : (Math.random() < 0.35);
-        state.p1.lastMode = isClickTask ? "click" : "mcq";
+        const { mode, targetConcept } = nextPhase1Card();
+        state.p1.selectedUnits = [];
 
-        if (isClickTask) {
-          const shapes = ["rect", "tri", "circle"];
-          const shape = shapes[randInt(0, shapes.length - 1)];
+        if (mode === "units") {
+          const askArea = targetConcept === "Area";
+          state.p1.lastPromptKey = `units_${targetConcept}`;
+          const lengthPool = ["mm", "cm", "dm", "m", "km"];
+          const areaPool = ["mm²", "cm²", "dm²", "m²", "km²"];
+          const pickedLengths = shuffle(lengthPool).slice(0, 3);
+          const pickedAreas = shuffle(areaPool).slice(0, 3);
+
+          const unitOptions = shuffle([
+            ...pickedLengths.map(u => ({ unit: u, kind: "length", correct: !askArea })),
+            ...pickedAreas.map(u => ({ unit: u, kind: "area", correct: askArea }))
+          ]);
+
+          return {
+            mode: "units",
+            targetConcept,
+            prompt: askArea
+              ? "Vilka enheter används för att mäta area?"
+              : "Vilka enheter används för att mäta omkrets?",
+            sub: "Välj alla alternativ som stämmer.",
+            caption: askArea ? "Enheter för yta (area)" : "Enheter för längd (omkrets)",
+            unitOptions,
+            renderSvg: () => {
+              if (askArea) {
+                return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                  <rect x="115" y="65" width="190" height="190" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
+                  <line x1="178" y1="65" x2="178" y2="255" stroke="var(--shape-stroke)" stroke-opacity="0.45" stroke-width="1.5" />
+                  <line x1="242" y1="65" x2="242" y2="255" stroke="var(--shape-stroke)" stroke-opacity="0.45" stroke-width="1.5" />
+                  <line x1="115" y1="128" x2="305" y2="128" stroke="var(--shape-stroke)" stroke-opacity="0.45" stroke-width="1.5" />
+                  <line x1="115" y1="192" x2="305" y2="192" stroke="var(--shape-stroke)" stroke-opacity="0.45" stroke-width="1.5" />
+                  <text x="210" y="290" text-anchor="middle" fill="var(--text-main)" font-size="16" font-weight="700">Area = storleken på en yta</text>
+                </svg>`;
+              }
+              return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                <rect x="85" y="130" width="250" height="52" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="4" />
+                <line x1="126" y1="130" x2="126" y2="148" stroke="var(--text-main)" stroke-width="2" />
+                <line x1="168" y1="130" x2="168" y2="144" stroke="var(--text-main)" stroke-width="2" />
+                <line x1="210" y1="130" x2="210" y2="152" stroke="var(--text-main)" stroke-width="2" />
+                <line x1="252" y1="130" x2="252" y2="144" stroke="var(--text-main)" stroke-width="2" />
+                <line x1="294" y1="130" x2="294" y2="148" stroke="var(--text-main)" stroke-width="2" />
+                <text x="210" y="222" text-anchor="middle" fill="var(--text-main)" font-size="16" font-weight="700">Omkrets = en sträcka (längd)</text>
+              </svg>`;
+            }
+          };
+        }
+
+        if (mode === "click") {
+          const shapes = shuffle(["rect", "tri", "circle"]);
+          let shape = shapes[0];
+          if (`click_${shape}_${targetConcept}` === state.p1.lastPromptKey && shapes.length > 1) {
+            shape = shapes[1];
+          }
+          state.p1.lastPromptKey = `click_${shape}_${targetConcept}`;
           const askArea = targetConcept === "Area";
           const shapeNames = { rect: "rektangeln", tri: "triangeln", circle: "cirkeln" };
 
@@ -1811,25 +1949,25 @@
               const borderWidth = highlightPart === "Omkrets" ? 9 : 6;
 
               if (shape === "rect") {
-                return `<svg viewBox="0 0 420 320">
-                  <rect class="hit-region" data-part="Area" x="80" y="75" width="260" height="170"
+                return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                  <rect class="hit-region" data-part="Area" x="80" y="65" width="260" height="190"
                     fill="${areaFill}" stroke="none" />
-                  <rect class="hit-region" data-part="Omkrets" x="80" y="75" width="260" height="170"
+                  <rect class="hit-region" data-part="Omkrets" x="80" y="65" width="260" height="190"
                     fill="none" stroke="${borderStroke}" stroke-width="${borderWidth}" pointer-events="stroke" />
                 </svg>`;
               }
               if (shape === "tri") {
-                return `<svg viewBox="0 0 420 320">
-                  <polygon class="hit-region" data-part="Area" points="85,250 335,250 205,65"
+                return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                  <polygon class="hit-region" data-part="Area" points="85,260 335,260 205,55"
                     fill="${areaFill}" stroke="none" />
-                  <polygon class="hit-region" data-part="Omkrets" points="85,250 335,250 205,65"
+                  <polygon class="hit-region" data-part="Omkrets" points="85,260 335,260 205,55"
                     fill="none" stroke="${borderStroke}" stroke-width="${borderWidth}" stroke-linejoin="round" pointer-events="stroke" />
                 </svg>`;
               }
-              return `<svg viewBox="0 0 420 320">
-                <circle class="hit-region" data-part="Area" cx="210" cy="160" r="102"
+              return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                <circle class="hit-region" data-part="Area" cx="210" cy="160" r="105"
                   fill="${areaFill}" stroke="none" />
-                <circle class="hit-region" data-part="Omkrets" cx="210" cy="160" r="102"
+                <circle class="hit-region" data-part="Omkrets" cx="210" cy="160" r="105"
                   fill="none" stroke="${borderStroke}" stroke-width="${borderWidth}" pointer-events="stroke" />
               </svg>`;
             }
@@ -1839,78 +1977,90 @@
         // Multiple Choice (fixed alphabetical order: 1. Area, 2. Omkrets)
         const areaScenarios = [
           {
+            key: "mcq_area_0",
             prompt: "Du ska köpa parkettgolv till ett rektangulärt klassrum.",
             sub: "Vilket mått behöver du räkna ut för att veta hur mycket golv som går åt?",
             caption: `Klassrumsgolv (${randInt(7, 12)} m × ${randInt(5, 8)} m)`,
-            svg: `<svg viewBox="0 0 420 320">
-              <rect x="70" y="70" width="280" height="180" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
-              <line x1="70" y1="130" x2="350" y2="130" stroke="var(--shape-stroke)" stroke-opacity="0.35" stroke-width="1.5" />
-              <line x1="70" y1="190" x2="350" y2="190" stroke="var(--shape-stroke)" stroke-opacity="0.35" stroke-width="1.5" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <rect x="70" y="65" width="280" height="190" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
+              <line x1="70" y1="128" x2="350" y2="128" stroke="var(--shape-stroke)" stroke-opacity="0.35" stroke-width="1.5" />
+              <line x1="70" y1="191" x2="350" y2="191" stroke="var(--shape-stroke)" stroke-opacity="0.35" stroke-width="1.5" />
             </svg>`
           },
           {
+            key: "mcq_area_1",
             prompt: "Du ska köpa ett skyddstäcke som täcker hela vattenytan i en rund pool.",
             sub: "Vilket mått avgör hur stort täcke som behövs?",
             caption: `Rund pool (r = ${randInt(2, 5)} m)`,
-            svg: `<svg viewBox="0 0 420 320">
-              <circle cx="210" cy="158" r="100" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <circle cx="210" cy="160" r="105" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
             </svg>`
           },
           {
+            key: "mcq_area_2",
             prompt: "Ett triangelformat segel ska sys av segelduk.",
             sub: "Vilket mått beskriver hur mycket tyg hela seglet består av?",
             caption: "Triangelformat segel",
-            svg: `<svg viewBox="0 0 420 320">
-              <polygon points="105,255 315,255 155,60" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <polygon points="105,260 315,260 155,55" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="3" />
             </svg>`
           },
           {
+            key: "mcq_area_3",
             prompt: "Titta på triangeln till vänster.",
             sub: "Vad kallas storleken på den färgade ytan inuti triangeln?",
             caption: "Färgad yta inuti triangel",
-            svg: `<svg viewBox="0 0 420 320">
-              <polygon points="90,245 330,245 200,65" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="2.5" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <polygon points="90,255 330,255 200,55" fill="var(--area-fill)" stroke="var(--shape-stroke)" stroke-width="2.5" />
             </svg>`
           }
         ];
 
         const perimScenarios = [
           {
+            key: "mcq_perim_0",
             prompt: "Du ska bygga ett staket runt en rektangulär trädgård.",
             sub: "Vilket mått behöver du räkna ut för att veta hur långt staketet blir?",
             caption: `Trädgård (${randInt(12, 20)} m × ${randInt(8, 14)} m)`,
-            svg: `<svg viewBox="0 0 420 320">
-              <rect x="70" y="70" width="280" height="180" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="5" stroke-dasharray="10 5" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <rect x="70" y="65" width="280" height="190" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="5" stroke-dasharray="10 5" />
             </svg>`
           },
           {
+            key: "mcq_perim_1",
             prompt: "Du ska sy ett kantband runt hela ytterkanten på en rund duk.",
             sub: "Vilket mått behöver du beräkna för att veta hur långt band som krävs?",
             caption: `Rund duk (d = ${randInt(100, 150)} cm)`,
-            svg: `<svg viewBox="0 0 420 320">
-              <circle cx="210" cy="158" r="100" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="5.5" stroke-dasharray="12 6" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <circle cx="210" cy="160" r="105" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="5.5" stroke-dasharray="12 6" />
             </svg>`
           },
           {
+            key: "mcq_perim_2",
             prompt: "Du ska sätta en trälist som ram runt hela ytterkanten av en tavla.",
             sub: "Vilket mått behöver du beräkna för att veta hur lång trälist som behövs?",
             caption: "Tavla",
-            svg: `<svg viewBox="0 0 420 320">
-              <rect x="115" y="55" width="190" height="205" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="7" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <rect x="115" y="55" width="190" height="210" fill="var(--shape-fill)" stroke="var(--perim-stroke)" stroke-width="7" />
             </svg>`
           },
           {
+            key: "mcq_perim_3",
             prompt: "Titta på cirkeln till vänster.",
             sub: "Vad visar den orangea ytterkanten runt cirkeln?",
             caption: "Färgad ytterkant på cirkel",
-            svg: `<svg viewBox="0 0 420 320">
-              <circle cx="210" cy="160" r="98" fill="none" stroke="var(--perim-stroke)" stroke-width="6" />
+            svg: `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <circle cx="210" cy="160" r="105" fill="none" stroke="var(--perim-stroke)" stroke-width="6" />
             </svg>`
           }
         ];
 
-        const pool = targetConcept === "Area" ? areaScenarios : perimScenarios;
-        const chosen = pool[randInt(0, pool.length - 1)];
+        const pool = shuffle(targetConcept === "Area" ? areaScenarios : perimScenarios);
+        let chosen = pool[0];
+        if (chosen.key === state.p1.lastPromptKey && pool.length > 1) {
+          chosen = pool[1];
+        }
+        state.p1.lastPromptKey = chosen.key;
 
         return {
           mode: "mcq",
@@ -1933,15 +2083,67 @@
         svgStage.innerHTML = p.renderSvg(null);
         visualCaption.textContent = p.caption;
 
-        if (p.mode === "click") {
+        if (p.mode === "units") {
+          const gridHtml = p.unitOptions.map((opt, idx) => `
+            <button class="unit-multi-btn" data-idx="${idx}" type="button">
+              <span class="unit-check-box"></span>
+              <span>${opt.unit}</span>
+            </button>
+          `).join("");
+
           workPane.innerHTML = `
             <div>
               <div class="prompt-card" style="margin-bottom:14px;">
                 <p class="prompt-main">${p.prompt}</p>
                 <p class="prompt-sub">${p.sub}</p>
               </div>
-              <div class="work-box" style="font-size:0.94rem;color:var(--text-muted);">
-                Klicka direkt på figuren till vänster (ytan inuti för <strong>Area</strong>, ytterkanten för <strong>Omkrets</strong>).
+              <div class="unit-multi-grid" id="unitMultiGrid">${gridHtml}</div>
+            </div>
+
+            <div>
+              <div class="feedback-banner" id="fbBanner" style="margin-bottom:10px;"></div>
+              <div class="milestone-banner" id="msBanner" style="margin-bottom:10px;">
+                <strong>Snyggt! Du har klarat målet för 1. Begrepp.</strong>
+                <div class="milestone-actions">
+                  <button class="secondary-btn" id="btnStay" type="button">Fortsätt träna här</button>
+                  <button class="primary-btn" id="btnNextPhase" type="button">Gå till 2. Guidad →</button>
+                </div>
+              </div>
+              <div class="action-bar">
+                <button class="primary-btn" id="btnSubmit" type="button">Rätta svar</button>
+                <button class="primary-btn" id="btnNextQ" type="button" style="display:none;">Nästa uppgift →</button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById("unitMultiGrid").addEventListener("click", (e) => {
+            const btn = e.target.closest(".unit-multi-btn");
+            if (!btn || state.solved) return;
+            const idx = Number(btn.dataset.idx);
+            const pos = state.p1.selectedUnits.indexOf(idx);
+            if (pos === -1) {
+              state.p1.selectedUnits.push(idx);
+              btn.classList.add("selected");
+              btn.querySelector(".unit-check-box").textContent = "✓";
+            } else {
+              state.p1.selectedUnits.splice(pos, 1);
+              btn.classList.remove("selected");
+              btn.querySelector(".unit-check-box").textContent = "";
+            }
+          });
+
+          document.getElementById("btnSubmit").addEventListener("click", handlePhase1UnitsSubmit);
+        } else if (p.mode === "click") {
+          workPane.innerHTML = `
+            <div>
+              <div class="prompt-card" style="margin-bottom:14px;">
+                <p class="prompt-main">${p.prompt}</p>
+                <p class="prompt-sub">${p.sub}</p>
+              </div>
+              <div class="work-box">
+                <p style="margin:0;font-size:0.94rem;color:var(--text-muted);line-height:1.45;">
+                  Klicka direkt på figuren till vänster (ytan inuti för <strong>Area</strong>, ytterkanten för <strong>Omkrets</strong>).
+                </p>
               </div>
             </div>
 
@@ -2012,6 +2214,61 @@
         });
       }
 
+      function handlePhase1UnitsSubmit() {
+        if (state.solved) return;
+        const p = state.problem;
+        const fb = document.getElementById("fbBanner");
+        const selected = state.p1.selectedUnits;
+
+        if (selected.length === 0) {
+          fb.className = "feedback-banner error show";
+          fb.textContent = "Markera minst ett alternativ innan du rättar.";
+          return;
+        }
+
+        const correctIndices = p.unitOptions
+          .map((opt, idx) => (opt.correct ? idx : -1))
+          .filter(idx => idx !== -1);
+
+        const wrongSelected = selected.filter(idx => !p.unitOptions[idx].correct);
+        const missedCount = correctIndices.filter(idx => !selected.includes(idx)).length;
+
+        if (wrongSelected.length === 0 && missedCount === 0) {
+          state.solved = true;
+          state.consecutiveErrors = 0;
+          const buttons = workPane.querySelectorAll(".unit-multi-btn");
+          buttons.forEach((b, idx) => {
+            b.disabled = true;
+            if (p.unitOptions[idx].correct) {
+              b.classList.remove("selected");
+              b.classList.add("correct");
+            }
+          });
+          const subBtn = document.getElementById("btnSubmit");
+          if (subBtn) subBtn.style.display = "none";
+
+          fb.className = "feedback-banner success show";
+          fb.textContent = p.targetConcept === "Area"
+            ? "Rätt! Area mäts alltid i kvadratenheter (med ²)."
+            : "Rätt! Omkrets är en längd och mäts i längdenheter (utan ²).";
+          advancePhase1Progress();
+          return;
+        }
+
+        if (wrongSelected.length > 0) {
+          fb.className = "feedback-banner error show";
+          fb.textContent = p.targetConcept === "Area"
+            ? "Du har markerat en eller flera längdenheter (utan ²). Area mäts i kvadratenheter (t.ex. cm², m²)."
+            : "Du har markerat en eller flera areaenheter (med ²). Omkrets är en längd och mäts utan ² (t.ex. cm, m).";
+        } else {
+          fb.className = "feedback-banner error show";
+          fb.textContent = p.targetConcept === "Area"
+            ? "Du är på rätt spår, men det finns fler kvadratenheter (med ²) bland alternativen."
+            : "Du är på rätt spår, men det finns fler längdenheter (utan ²) bland alternativen.";
+        }
+        registerMistake();
+      }
+
       function handlePhase1ClickDiagram(clickedPart) {
         const p = state.problem;
         const fb = document.getElementById("fbBanner");
@@ -2070,7 +2327,8 @@
 
       /* =========================================================
          PHASE 2 (2. GUIDAD) & PHASE 3 (3. DIREKT) PROBLEM BUILDER
-         Uses verified opposite-rounding circle configurations!
+         Dynamic dimensions with strictly distinct triangle side/height numbers
+         and proportional SVG geometry!
       ========================================================= */
       function buildCalculationProblem(phaseKey) {
         const subtype = pickFromDeck(phaseKey, [
@@ -2082,14 +2340,22 @@
         ]);
 
         if (subtype === "rect") {
-          const b = randInt(4, 9);
-          const h = randInt(2, 6);
+          const { b, h } = generateDynamicRectangle();
           const ansO = 2 * (b + h);
           const ansA = b * h;
+
+          const scale = Math.min(265 / b, 175 / h);
+          const wPx = Math.round(b * scale);
+          const hPx = Math.round(h * scale);
+          const x0 = Math.round((420 - wPx) / 2);
+          const y0 = Math.round((305 - hPx) / 2);
+
           return {
             phase: phaseKey,
             subtype,
             shapeName: "Rektangel",
+            b,
+            h,
             ansO,
             ansA,
             tol: 0.05,
@@ -2099,49 +2365,62 @@
               needsFormula: false,
               calcRaw: ansO,
               formulaOptions: shuffle([
-                { html: "<span>Ingen formel på bladet</span>", correct: true },
-                { html: "<span>O = 2πr</span>", correct: false },
-                { html: "<span>O = πd</span>", correct: false }
+                { html: FORMULA_LABELS.none, labelHtml: FORMULA_LABELS.none, correct: true },
+                { html: FORMULA_LABELS.circOr, labelHtml: FORMULA_LABELS.circOr, correct: false },
+                { html: FORMULA_LABELS.circOd, labelHtml: FORMULA_LABELS.circOd, correct: false }
               ])
             },
             stepA: {
               needsFormula: true,
+              scaffoldType: "bh",
               validSubst: [`${b}*${h}`, `${h}*${b}`],
               calcRaw: ansA,
               needsRounding: false,
               formulaOptions: shuffle([
-                { html: `${SK_DIAG_PARA}<span>A = bh</span>`, correct: true },
-                { html: `${SK_DIAG_TRI}<span>A = <span class="frac"><span class="frac-top">bh</span><span class="frac-bot">2</span></span></span>`, correct: false },
-                { html: `${SK_DIAG_CIRC}<span>A = πr²</span>`, correct: false }
+                { html: `${SK_DIAG_PARA}${FORMULA_LABELS.rectA}`, labelHtml: FORMULA_LABELS.rectA, correct: true },
+                { html: `${SK_DIAG_TRI}${FORMULA_LABELS.triA}`, labelHtml: FORMULA_LABELS.triA, correct: false },
+                { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circAr}`, labelHtml: FORMULA_LABELS.circAr, correct: false }
               ])
             },
             caption: "Rektangel (mått i cm)",
             renderSvg: (subStep) => {
               const isO = subStep === "O";
-              return `<svg viewBox="0 0 420 320">
-                <rect x="85" y="85" width="250" height="150"
+              return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                <rect x="${x0}" y="${y0}" width="${wPx}" height="${hPx}"
                   fill="${isO ? "var(--shape-fill)" : "var(--area-fill)"}"
                   stroke="${isO ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
                   stroke-width="${isO ? "4.5" : "2.5"}" />
-                <polyline points="85,222 98,222 98,235" fill="none" stroke="var(--text-main)" stroke-width="2" />
-                <text x="210" y="262" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">${b} cm</text>
-                <text x="72" y="165" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${h} cm</text>
+                <polyline points="${x0},${y0 + hPx - 13} ${x0 + 13},${y0 + hPx - 13} ${x0 + 13},${y0 + hPx}" fill="none" stroke="var(--text-main)" stroke-width="2" />
+                <text x="${x0 + wPx / 2}" y="${y0 + hPx + 25}" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">${b} cm</text>
+                <text x="${x0 - 12}" y="${y0 + hPx / 2 + 5}" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${h} cm</text>
               </svg>`;
             }
           };
         }
 
         if (subtype === "tri_int") {
-          const b = [6, 8, 10][randInt(0, 2)];
-          const h = [4, 5, 6, 7][randInt(0, 3)];
-          const s1 = h + 2;
-          const s2 = h + 1;
+          const { b, h, s1, s2, d1, d2 } = generateDynamicAcuteTriangle();
           const ansO = b + s1 + s2;
           const ansA = (b * h) / 2;
+
+          const scale = Math.min(265 / b, 175 / h);
+          const wPx = Math.round(b * scale);
+          const hPx = Math.round(h * scale);
+          const xL = Math.round((420 - wPx) / 2);
+          const xR = xL + wPx;
+          const yB = 248;
+          const yT = yB - hPx;
+          const ratio = Math.min(0.75, Math.max(0.25, d1 / (d1 + d2)));
+          const xApex = Math.round(xL + wPx * ratio);
+
           return {
             phase: phaseKey,
             subtype,
             shapeName: "Triangel",
+            b,
+            h,
+            s1,
+            s2,
             ansO,
             ansA,
             tol: 0.1,
@@ -2151,52 +2430,73 @@
               needsFormula: false,
               calcRaw: ansO,
               formulaOptions: shuffle([
-                { html: "<span>Ingen formel på bladet</span>", correct: true },
-                { html: "<span>O = 2πr</span>", correct: false },
-                { html: "<span>O = πd</span>", correct: false }
+                { html: FORMULA_LABELS.none, labelHtml: FORMULA_LABELS.none, correct: true },
+                { html: FORMULA_LABELS.circOr, labelHtml: FORMULA_LABELS.circOr, correct: false },
+                { html: FORMULA_LABELS.circOd, labelHtml: FORMULA_LABELS.circOd, correct: false }
               ])
             },
             stepA: {
               needsFormula: true,
+              scaffoldType: "bh",
               validSubst: [`(${b}*${h})/2`, `${b}*${h}/2`, `${h}*${b}/2`],
               calcRaw: ansA,
               needsRounding: false,
               formulaOptions: shuffle([
-                { html: `${SK_DIAG_TRI}<span>A = <span class="frac"><span class="frac-top">bh</span><span class="frac-bot">2</span></span></span>`, correct: true },
-                { html: `${SK_DIAG_PARA}<span>A = bh</span>`, correct: false },
-                { html: `${SK_DIAG_CIRC}<span>A = πr²</span>`, correct: false }
+                { html: `${SK_DIAG_TRI}${FORMULA_LABELS.triA}`, labelHtml: FORMULA_LABELS.triA, correct: true },
+                { html: `${SK_DIAG_PARA}${FORMULA_LABELS.rectA}`, labelHtml: FORMULA_LABELS.rectA, correct: false },
+                { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circAr}`, labelHtml: FORMULA_LABELS.circAr, correct: false }
               ])
             },
             caption: "Triangel (mått i cm)",
             renderSvg: (subStep) => {
               const isO = subStep === "O";
-              return `<svg viewBox="0 0 420 320">
-                <polygon points="75,250 345,250 245,65"
+              const leftMidX = (xL + xApex) / 2 - 12;
+              const leftMidY = (yB + yT) / 2;
+              const rightMidX = (xR + xApex) / 2 + 12;
+              const rightMidY = (yB + yT) / 2;
+              const hLabelX = ratio > 0.52 ? xApex - 9 : xApex + 9;
+              const hAnchor = ratio > 0.52 ? "end" : "start";
+
+              return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                <polygon points="${xL},${yB} ${xR},${yB} ${xApex},${yT}"
                   fill="${isO ? "var(--shape-fill)" : "var(--area-fill)"}"
                   stroke="${isO ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
                   stroke-width="${isO ? "4.5" : "2.5"}" />
-                <line x1="245" y1="65" x2="245" y2="250" stroke="var(--text-main)" stroke-width="2" stroke-dasharray="6 4" />
-                <polyline points="245,237 258,237 258,250" fill="none" stroke="var(--text-main)" stroke-width="2" />
-                <text x="210" y="276" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">${b}</text>
-                <text x="145" y="152" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${s1}</text>
-                <text x="308" y="152" text-anchor="start" fill="var(--text-main)" font-size="17" font-weight="700">${s2}</text>
-                <text x="236" y="172" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${h}</text>
+                <line x1="${xApex}" y1="${yT}" x2="${xApex}" y2="${yB}" stroke="var(--text-main)" stroke-width="2" stroke-dasharray="6 4" />
+                <polyline points="${xApex},${yB - 13} ${xApex + 13},${yB - 13} ${xApex + 13},${yB}" fill="none" stroke="var(--text-main)" stroke-width="2" />
+                <text x="${(xL + xR) / 2}" y="${yB + 26}" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">${b}</text>
+                <text x="${leftMidX}" y="${leftMidY}" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${s1}</text>
+                <text x="${rightMidX}" y="${rightMidY}" text-anchor="start" fill="var(--text-main)" font-size="17" font-weight="700">${s2}</text>
+                <text x="${hLabelX}" y="${yT + hPx * 0.56}" text-anchor="${hAnchor}" fill="var(--text-main)" font-size="17" font-weight="700">${h}</text>
               </svg>`;
             }
           };
         }
 
         if (subtype === "tri_ext") {
-          const b = [4, 5, 6][randInt(0, 2)];
-          const h = [3, 4, 5][randInt(0, 2)];
-          const s1 = b + h;
-          const s2 = h + 1;
+          const { b, h, s1, s2, ext } = generateDynamicObtuseTriangle();
           const ansO = b + s1 + s2;
           const ansA = (b * h) / 2;
+
+          const totalUnitsX = b + ext;
+          const scale = Math.min(285 / totalUnitsX, 175 / h);
+          const bPx = Math.round(b * scale);
+          const extPx = Math.round(ext * scale);
+          const hPx = Math.round(h * scale);
+          const xL = Math.round((420 - (bPx + extPx)) / 2) - 6;
+          const xR = xL + bPx;
+          const xApex = xR + extPx;
+          const yB = 246;
+          const yT = yB - hPx;
+
           return {
             phase: phaseKey,
             subtype,
             shapeName: "Triangel",
+            b,
+            h,
+            s1,
+            s2,
             ansO,
             ansA,
             tol: 0.1,
@@ -2206,52 +2506,53 @@
               needsFormula: false,
               calcRaw: ansO,
               formulaOptions: shuffle([
-                { html: "<span>Ingen formel på bladet</span>", correct: true },
-                { html: "<span>O = 2πr</span>", correct: false },
-                { html: "<span>O = πd</span>", correct: false }
+                { html: FORMULA_LABELS.none, labelHtml: FORMULA_LABELS.none, correct: true },
+                { html: FORMULA_LABELS.circOr, labelHtml: FORMULA_LABELS.circOr, correct: false },
+                { html: FORMULA_LABELS.circOd, labelHtml: FORMULA_LABELS.circOd, correct: false }
               ])
             },
             stepA: {
               needsFormula: true,
+              scaffoldType: "bh",
               validSubst: [`(${b}*${h})/2`, `${b}*${h}/2`, `${h}*${b}/2`],
               calcRaw: ansA,
               needsRounding: false,
               formulaOptions: shuffle([
-                { html: `${SK_DIAG_TRI}<span>A = <span class="frac"><span class="frac-top">bh</span><span class="frac-bot">2</span></span></span>`, correct: true },
-                { html: `${SK_DIAG_PARA}<span>A = bh</span>`, correct: false },
-                { html: `${SK_DIAG_CIRC}<span>A = πr²</span>`, correct: false }
+                { html: `${SK_DIAG_TRI}${FORMULA_LABELS.triA}`, labelHtml: FORMULA_LABELS.triA, correct: true },
+                { html: `${SK_DIAG_PARA}${FORMULA_LABELS.rectA}`, labelHtml: FORMULA_LABELS.rectA, correct: false },
+                { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circAr}`, labelHtml: FORMULA_LABELS.circAr, correct: false }
               ])
             },
             caption: "Trubbvinklig triangel (mått i cm)",
             renderSvg: (subStep) => {
               const isO = subStep === "O";
-              return `<svg viewBox="0 0 420 320">
-                <polygon points="55,245 215,245 340,75"
+              return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                <polygon points="${xL},${yB} ${xR},${yB} ${xApex},${yT}"
                   fill="${isO ? "var(--shape-fill)" : "var(--area-fill)"}"
                   stroke="${isO ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
                   stroke-width="${isO ? "4.5" : "2.5"}" />
-                <line x1="215" y1="245" x2="340" y2="245" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="5 4" />
-                <line x1="340" y1="75" x2="340" y2="245" stroke="var(--text-main)" stroke-width="2" stroke-dasharray="6 4" />
-                <polyline points="327,245 327,232 340,232" fill="none" stroke="var(--text-main)" stroke-width="2" />
-                <text x="135" y="272" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">${b}</text>
-                <text x="182" y="150" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${s1}</text>
-                <text x="265" y="168" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${s2}</text>
-                <text x="352" y="165" text-anchor="start" fill="var(--text-main)" font-size="17" font-weight="700">${h}</text>
+                <line x1="${xR}" y1="${yB}" x2="${xApex}" y2="${yB}" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="5 4" />
+                <line x1="${xApex}" y1="${yT}" x2="${xApex}" y2="${yB}" stroke="var(--text-main)" stroke-width="2" stroke-dasharray="6 4" />
+                <polyline points="${xApex - 13},${yB} ${xApex - 13},${yB - 13} ${xApex},${yB - 13}" fill="none" stroke="var(--text-main)" stroke-width="2" />
+                <text x="${(xL + xR) / 2}" y="${yB + 26}" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">${b}</text>
+                <text x="${(xL + xApex) / 2 - 12}" y="${(yB + yT) / 2 - 4}" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${s1}</text>
+                <text x="${(xR + xApex) / 2 - 8}" y="${(yB + yT) / 2 + 12}" text-anchor="end" fill="var(--text-main)" font-size="17" font-weight="700">${s2}</text>
+                <text x="${xApex + 11}" y="${yT + hPx * 0.55}" text-anchor="start" fill="var(--text-main)" font-size="17" font-weight="700">${h}</text>
               </svg>`;
             }
           };
         }
 
-        // Circle problem from OPPOSITE_CIRCLE_CONFIGS (ensures O and A round in opposite directions)
-        const cfg = OPPOSITE_CIRCLE_CONFIGS[randInt(0, OPPOSITE_CIRCLE_CONFIGS.length - 1)];
-        const r = cfg.r;
-        const d = cfg.d;
+        // Dynamic Circle problem
+        const { r, d } = generateDynamicCircle(phaseKey);
         const rawO = Math.round(Math.PI * d * 1000) / 1000;
         const rawA = Math.round(Math.PI * r * r * 1000) / 1000;
         const ansO = Math.round(Math.PI * d);
         const ansA = Math.round(Math.PI * r * r);
         const rStr = fmt(r);
         const dStr = fmt(d);
+
+        const radPx = Math.round(84 + ((r - 2.5) / 12) * 28);
 
         if (subtype === "circle_d") {
           return {
@@ -2269,36 +2570,38 @@
             },
             stepO: {
               needsFormula: true,
+              scaffoldType: "circle_d",
               validSubst: [`3.14*${d}`, `${d}*3.14`, `pi*${d}`, `${d}*pi`],
               calcRaw: rawO,
               needsRounding: true,
               formulaOptions: shuffle([
-                { html: `${SK_DIAG_CIRC}<span>O = πd</span>`, correct: true },
-                { html: `${SK_DIAG_CIRC}<span>O = 2πr</span>`, correct: false },
-                { html: "<span>Ingen formel på bladet</span>", correct: false }
+                { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circOd}`, labelHtml: FORMULA_LABELS.circOd, correct: true },
+                { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circOr}`, labelHtml: FORMULA_LABELS.circOr, correct: false },
+                { html: FORMULA_LABELS.none, labelHtml: FORMULA_LABELS.none, correct: false }
               ])
             },
             stepA: {
               needsRadiusStep: true,
               needsFormula: true,
+              scaffoldType: "circle_r",
               validSubst: [`3.14*${r}^2`, `3.14*${r}*${r}`, `pi*${r}^2`, `pi*${r}*${r}`],
               calcRaw: rawA,
               needsRounding: true,
               formulaOptions: shuffle([
-                { html: `${SK_DIAG_CIRC}<span>A = πr²</span>`, correct: true },
-                { html: `${SK_DIAG_PARA}<span>A = bh</span>`, correct: false },
-                { html: `${SK_DIAG_TRI}<span>A = <span class="frac"><span class="frac-top">bh</span><span class="frac-bot">2</span></span></span>`, correct: false }
+                { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circAr}`, labelHtml: FORMULA_LABELS.circAr, correct: true },
+                { html: `${SK_DIAG_PARA}${FORMULA_LABELS.rectA}`, labelHtml: FORMULA_LABELS.rectA, correct: false },
+                { html: `${SK_DIAG_TRI}${FORMULA_LABELS.triA}`, labelHtml: FORMULA_LABELS.triA, correct: false }
               ])
             },
             caption: `Cirkel med diameter d = ${dStr} cm`,
             renderSvg: (subStep) => {
               const isO = subStep === "O";
-              return `<svg viewBox="0 0 420 320">
-                <circle cx="210" cy="160" r="102"
+              return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+                <circle cx="210" cy="160" r="${radPx}"
                   fill="${isO ? "var(--shape-fill)" : "var(--area-fill)"}"
                   stroke="${isO ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
                   stroke-width="${isO ? "4.5" : "2.5"}" />
-                <line x1="108" y1="160" x2="312" y2="160" stroke="var(--text-main)" stroke-width="2.5" />
+                <line x1="${210 - radPx}" y1="160" x2="${210 + radPx}" y2="160" stroke="var(--text-main)" stroke-width="2.5" />
                 <circle cx="210" cy="160" r="4" fill="var(--text-main)" />
                 <text x="210" y="148" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">d = ${dStr} cm</text>
               </svg>`;
@@ -2322,38 +2625,40 @@
           },
           stepO: {
             needsFormula: true,
+            scaffoldType: "circle_r",
             validSubst: [`2*3.14*${r}`, `2*pi*${r}`, `3.14*2*${r}`, `pi*2*${r}`],
             calcRaw: rawO,
             needsRounding: true,
             formulaOptions: shuffle([
-              { html: `${SK_DIAG_CIRC}<span>O = 2πr</span>`, correct: true },
-              { html: `${SK_DIAG_CIRC}<span>O = πd</span>`, correct: false },
-              { html: "<span>Ingen formel på bladet</span>", correct: false }
+              { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circOr}`, labelHtml: FORMULA_LABELS.circOr, correct: true },
+              { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circOd}`, labelHtml: FORMULA_LABELS.circOd, correct: false },
+              { html: FORMULA_LABELS.none, labelHtml: FORMULA_LABELS.none, correct: false }
             ])
           },
           stepA: {
             needsRadiusStep: false,
             needsFormula: true,
+            scaffoldType: "circle_r",
             validSubst: [`3.14*${r}^2`, `3.14*${r}*${r}`, `pi*${r}^2`, `pi*${r}*${r}`],
             calcRaw: rawA,
             needsRounding: true,
             formulaOptions: shuffle([
-              { html: `${SK_DIAG_CIRC}<span>A = πr²</span>`, correct: true },
-              { html: `${SK_DIAG_PARA}<span>A = bh</span>`, correct: false },
-              { html: `${SK_DIAG_TRI}<span>A = <span class="frac"><span class="frac-top">bh</span><span class="frac-bot">2</span></span></span>`, correct: false }
+              { html: `${SK_DIAG_CIRC}${FORMULA_LABELS.circAr}`, labelHtml: FORMULA_LABELS.circAr, correct: true },
+              { html: `${SK_DIAG_PARA}${FORMULA_LABELS.rectA}`, labelHtml: FORMULA_LABELS.rectA, correct: false },
+              { html: `${SK_DIAG_TRI}${FORMULA_LABELS.triA}`, labelHtml: FORMULA_LABELS.triA, correct: false }
             ])
           },
           caption: `Cirkel med radie r = ${rStr} cm`,
           renderSvg: (subStep) => {
             const isO = subStep === "O";
-            return `<svg viewBox="0 0 420 320">
-              <circle cx="210" cy="160" r="102"
+            return `<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet">
+              <circle cx="210" cy="160" r="${radPx}"
                 fill="${isO ? "var(--shape-fill)" : "var(--area-fill)"}"
                 stroke="${isO ? "var(--perim-stroke)" : "var(--shape-stroke)"}"
                 stroke-width="${isO ? "4.5" : "2.5"}" />
-              <line x1="210" y1="160" x2="312" y2="160" stroke="var(--text-main)" stroke-width="2.5" />
+              <line x1="210" y1="160" x2="${210 + radPx}" y2="160" stroke="var(--text-main)" stroke-width="2.5" />
               <circle cx="210" cy="160" r="4" fill="var(--text-main)" />
-              <text x="261" y="148" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">r = ${rStr} cm</text>
+              <text x="${210 + radPx / 2}" y="148" text-anchor="middle" fill="var(--text-main)" font-size="17" font-weight="700">r = ${rStr} cm</text>
             </svg>`;
           }
         };
@@ -2366,25 +2671,20 @@
         if (!exprStr || typeof exprStr !== "string") return NaN;
         let s = exprStr.trim().toLowerCase();
         if (!s) return NaN;
-        // Strip leading "A =" or "O =" if typed by student
         s = s.replace(/^[ao]\s*=\s*/i, "");
-        // Normalize Swedish decimal commas, middle dot, ×, ÷, ², π
         s = s.replace(/,/g, ".");
         s = s.replace(/[·×]/g, "*");
         s = s.replace(/÷/g, "/");
         s = s.replace(/\u2212/g, "-");
         s = s.replace(/²/g, "**2");
         s = s.replace(/\^2/g, "**2");
-        // Implicit multiplication before pi or parentheses
         s = s.replace(/(\d)(π|pi)/g, "$1*3.141592653589793");
         s = s.replace(/(π|pi)(\d)/g, "3.141592653589793*$2");
         s = s.replace(/(π|pi)/g, "3.141592653589793");
         s = s.replace(/(\d)\(/g, "$1*(");
         s = s.replace(/\)(\d)/g, ")*$1");
 
-        // Allow only safe arithmetic characters
         if (!/^[0-9+\-*/().\s]+$/.test(s)) return NaN;
-        // Must contain at least one operator so a raw final answer isn't accepted as substitution
         if (!/[+\-*/]/.test(s)) return NaN;
 
         try {
@@ -2400,11 +2700,21 @@
       ========================================================= */
       function initGuidedStepState() {
         const p = state.problem;
+        if (p && p.subtype === "order_steps") {
+          state.p2Order = {
+            slots: [null, null, null, null, null],
+            locked: [false, false, false, false, false],
+            wrong: [false, false, false, false, false],
+            bank: shuffle([0, 1, 2, 3, 4])
+          };
+          return;
+        }
         const stepData = state.subStep === "O" ? p.stepO : p.stepA;
         state.guided = {
           stage: stepData.needsRadiusStep ? "radius" : "formula",
           selectedFormula: null,
           substText: "",
+          substScaffoldUsed: false,
           calcRawVal: null,
           calcUnit: "",
           showPosHelper: false,
@@ -2424,6 +2734,32 @@
       function renderCalcLeftPane() {
         const p = state.problem;
         const isGuided = state.activeTab === "p2";
+
+        if (isGuided && p.subtype === "order_steps") {
+          visualHeaderLabel.textContent = "2. Guidad (6/6)";
+          visualControls.innerHTML = "";
+          const rowsHtml = FORMULA_ORDER_STEPS.map((step, i) => {
+            const unlocked = state.solved || state.p2Order.locked[i];
+            return `
+              <div class="example-step-row ${unlocked ? "revealed" : ""}">
+                <span><strong>Steg ${i + 1}:</strong> ${unlocked ? step.text : "???"}</span>
+                <span style="font-weight:800;color:var(--accent);white-space:nowrap;">${step.example}</span>
+              </div>
+            `;
+          }).join("");
+
+          svgStage.innerHTML = `
+            <div class="example-summary-card">
+              <div style="text-align:center;font-weight:700;font-size:0.95rem;">
+                Exempel: Area av en cirkel med radie <span style="color:var(--accent);">r = 5 cm</span>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+          visualCaption.textContent = "Jämför ordningen med uträkningen ovan";
+          return;
+        }
+
         const isStepO = state.subStep === "O";
 
         visualHeaderLabel.textContent = isGuided ? "2. Guidad" : "3. Direkt";
@@ -2464,6 +2800,11 @@
 
       function renderGuidedRightPane() {
         const p = state.problem;
+        if (p.subtype === "order_steps") {
+          renderPhase2OrderRightPane();
+          return;
+        }
+
         const isStepO = state.subStep === "O";
         const stepData = isStepO ? p.stepO : p.stepA;
         const g = state.guided;
@@ -2487,12 +2828,11 @@
             </div>
           `;
         } else {
-          // Completed radius badge if applicable
           const radDoneHtml = stepData.needsRadiusStep
             ? `<div class="work-box done-box" style="padding:7px 12px;font-size:0.9rem;">✓ Radie: <strong>r = ${fmt(p.r)} cm</strong></div>`
             : "";
 
-          // Step 1: Choose formula (NO spoiler box, NO parenthetical hints)
+          // Step 1: Choose formula
           const formulaSelected = g.selectedFormula !== null;
           const formulaBoxHtml = !formulaSelected ? `
             <div class="gate-section">
@@ -2504,18 +2844,86 @@
               </div>
             </div>
           ` : `
-            <div class="work-box done-box" style="padding:7px 12px;font-size:0.9rem;">
-              ✓ Vald formel: <strong>${g.selectedFormula.html.replace(/<[^>]+>/g, " ").trim()}</strong>
+            <div class="work-box done-box" style="padding:7px 12px;font-size:0.95rem;">
+              <div class="formula-confirmed-row">
+                <span>✓ Vald formel:</span>
+                ${renderFormulaLabel(g.selectedFormula)}
+              </div>
             </div>
           `;
 
-          // Step 2: Substitution (only when formula is needed)
+          // Step 2: Substitution (with step-by-step breakdown if student struggles)
           let substBoxHtml = "";
           if (formulaSelected && stepData.needsFormula) {
-            if (g.stage === "subst") {
+            if (g.stage === "subst_b") {
               substBoxHtml = `
+                <div class="work-box scaffold-box">
+                  <div class="step-label">Steg 2a: Läs av basen (b) i figuren</div>
+                  <div style="font-size:0.9rem;">Vi bryter ner formeln. Vad är figurens bas <strong>b</strong>?</div>
+                  <div class="input-row">
+                    <span class="prefix-lbl">b =</span>
+                    <input class="num-input" id="inpScaffoldB" type="text" inputmode="decimal" autocomplete="off" />
+                    <span style="font-weight:700;">cm</span>
+                  </div>
+                </div>
+              `;
+            } else if (g.stage === "subst_h") {
+              substBoxHtml = `
+                <div class="work-box done-box" style="padding:6px 12px;font-size:0.88rem;">
+                  ✓ Bas: <strong>b = ${fmt(p.b)} cm</strong>
+                </div>
+                <div class="work-box scaffold-box">
+                  <div class="step-label">Steg 2b: Läs av höjden (h) i figuren</div>
+                  <div style="font-size:0.9rem;">Vad är figurens höjd <strong>h</strong>? (Höjden är vinkelrät mot basen.)</div>
+                  <div class="input-row">
+                    <span class="prefix-lbl">h =</span>
+                    <input class="num-input" id="inpScaffoldH" type="text" inputmode="decimal" autocomplete="off" />
+                    <span style="font-weight:700;">cm</span>
+                  </div>
+                </div>
+              `;
+            } else if (g.stage === "subst_c") {
+              const askVar = stepData.scaffoldType === "circle_d" ? "d" : "r";
+              const askName = askVar === "d" ? "diametern" : "radien";
+              substBoxHtml = `
+                <div class="work-box scaffold-box">
+                  <div class="step-label">Steg 2a: Läs av ${askName} (${askVar})</div>
+                  <div style="font-size:0.9rem;">Vi bryter ner formeln. Vilket värde har <strong>${askVar}</strong>?</div>
+                  <div class="input-row">
+                    <span class="prefix-lbl">${askVar} =</span>
+                    <input class="num-input" id="inpScaffoldC" type="text" inputmode="decimal" autocomplete="off" />
+                    <span style="font-weight:700;">cm</span>
+                  </div>
+                </div>
+              `;
+            } else if (g.stage === "subst") {
+              let scaffoldSummary = "";
+              let substHint = "";
+              if (g.substScaffoldUsed) {
+                if (stepData.scaffoldType === "bh") {
+                  scaffoldSummary = `
+                    <div class="work-box done-box" style="padding:6px 12px;font-size:0.88rem;">
+                      ✓ Avlästa mått: <strong>b = ${fmt(p.b)} cm</strong> och <strong>h = ${fmt(p.h)} cm</strong>
+                    </div>
+                  `;
+                  substHint = `<div style="font-size:0.88rem;color:var(--text-muted);">Sätt nu in <strong>b = ${fmt(p.b)}</strong> och <strong>h = ${fmt(p.h)}</strong> i formeln ovan.</div>`;
+                } else {
+                  const askVar = stepData.scaffoldType === "circle_d" ? "d" : "r";
+                  const askVal = askVar === "d" ? p.d : p.r;
+                  scaffoldSummary = `
+                    <div class="work-box done-box" style="padding:6px 12px;font-size:0.88rem;">
+                      ✓ Avläst mått: <strong>${askVar} = ${fmt(askVal)} cm</strong>
+                    </div>
+                  `;
+                  substHint = `<div style="font-size:0.88rem;color:var(--text-muted);">Sätt nu in <strong>${askVar} = ${fmt(askVal)}</strong> i formeln ovan.</div>`;
+                }
+              }
+
+              substBoxHtml = `
+                ${scaffoldSummary}
                 <div class="work-box">
                   <div class="step-label">Steg 2: Visa insättning med figurens mått</div>
+                  ${substHint}
                   <div class="input-row">
                     <span class="prefix-lbl">${prefix}</span>
                     <input class="expr-input" id="inpSubst" type="text" autocomplete="off" />
@@ -2625,6 +3033,203 @@
         wireGuidedHandlers();
       }
 
+      /* =========================================================
+         PHASE 2 QUESTION 6: STEP-ORDERING SUMMARY
+      ========================================================= */
+      function renderPhase2OrderRightPane() {
+        const o = state.p2Order;
+
+        const slotsHtml = o.slots.map((stepId, idx) => {
+          const isLocked = o.locked[idx];
+          const isWrong = o.wrong[idx];
+          const cls = isLocked ? "locked" : (isWrong ? "wrong" : (stepId !== null ? "filled" : ""));
+
+          if (stepId === null) {
+            return `
+              <div class="order-slot ${cls}">
+                <div class="slot-left">
+                  <span class="slot-num">${idx + 1}</span>
+                  <span class="slot-placeholder">Klicka på ett steg nedan för att placera här...</span>
+                </div>
+              </div>
+            `;
+          }
+
+          const stepObj = FORMULA_ORDER_STEPS[stepId];
+          const canMoveUp = !state.solved && !isLocked && idx > 0 && !o.locked[idx - 1];
+          const canMoveDown = !state.solved && !isLocked && idx < 4 && !o.locked[idx + 1];
+
+          return `
+            <div class="order-slot ${cls}">
+              <div class="slot-left" data-remove-slot="${idx}" title="${isLocked ? "" : "Klicka för att ta bort från platsen"}">
+                <span class="slot-num">${isLocked ? "✓" : idx + 1}</span>
+                <span class="slot-text">${stepObj.text}</span>
+              </div>
+              ${(!state.solved && !isLocked) ? `
+                <div class="slot-arrows">
+                  <button class="slot-arrow-btn" data-move="up" data-idx="${idx}" type="button" ${canMoveUp ? "" : "disabled"}>↑</button>
+                  <button class="slot-arrow-btn" data-move="down" data-idx="${idx}" type="button" ${canMoveDown ? "" : "disabled"}>↓</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        const bankHtml = o.bank.length > 0 ? `
+          <div class="step-bank" id="stepBank">
+            ${o.bank.map(stepId => `
+              <button class="bank-chip" data-bank-id="${stepId}" type="button">+ ${FORMULA_ORDER_STEPS[stepId].text}</button>
+            `).join("")}
+          </div>
+        ` : "";
+
+        workPane.innerHTML = `
+          <div>
+            <div class="prompt-card" style="margin-bottom:10px;">
+              <p class="prompt-main">Sammanfattning: Ordna stegen i rätt ordning</p>
+              <p class="prompt-sub">Klicka på stegen nedan för att placera dem i ordning från 1 till 5 när du räknar med en formel.</p>
+            </div>
+
+            <div class="order-slots" id="orderSlots">${slotsHtml}</div>
+            ${bankHtml}
+          </div>
+
+          <div>
+            <div class="feedback-banner" id="fbBanner" style="margin-bottom:8px;"></div>
+            <div class="milestone-banner" id="msBanner" style="margin-bottom:8px;">
+              <strong>Målet uppnått! Bra jobbat!</strong>
+              <div class="milestone-actions">
+                <button class="secondary-btn" id="btnStay" type="button">Fortsätt träna här</button>
+                <button class="primary-btn" id="btnNextPhase" type="button">Gå till 3. Direkt →</button>
+              </div>
+            </div>
+            <div class="action-bar">
+              ${!state.solved ? '<button class="primary-btn" id="btnSubmitOrder" type="button">Rätta svar</button>' : ""}
+              <button class="primary-btn" id="btnNextQ" type="button" style="display:none;">Fortsätt träna figurer →</button>
+            </div>
+          </div>
+        `;
+
+        const stepBank = document.getElementById("stepBank");
+        if (stepBank) {
+          stepBank.addEventListener("click", (e) => {
+            const chip = e.target.closest(".bank-chip");
+            if (!chip || state.solved) return;
+            const stepId = Number(chip.dataset.bankId);
+            const openIdx = o.slots.findIndex((val, i) => val === null && !o.locked[i]);
+            if (openIdx === -1) return;
+            o.slots[openIdx] = stepId;
+            o.wrong[openIdx] = false;
+            o.bank = o.bank.filter(id => id !== stepId);
+            renderGuidedRightPane();
+          });
+        }
+
+        const orderSlots = document.getElementById("orderSlots");
+        orderSlots.addEventListener("click", (e) => {
+          if (state.solved) return;
+          const arrowBtn = e.target.closest(".slot-arrow-btn");
+          if (arrowBtn) {
+            const idx = Number(arrowBtn.dataset.idx);
+            const dir = arrowBtn.dataset.move;
+            const targetIdx = dir === "up" ? idx - 1 : idx + 1;
+            if (targetIdx < 0 || targetIdx > 4 || o.locked[idx] || o.locked[targetIdx]) return;
+            const tmp = o.slots[idx];
+            o.slots[idx] = o.slots[targetIdx];
+            o.slots[targetIdx] = tmp;
+            o.wrong[idx] = false;
+            o.wrong[targetIdx] = false;
+            renderGuidedRightPane();
+            return;
+          }
+
+          const slotLeft = e.target.closest("[data-remove-slot]");
+          if (slotLeft) {
+            const idx = Number(slotLeft.dataset.removeSlot);
+            if (o.locked[idx] || o.slots[idx] === null) return;
+            const removedId = o.slots[idx];
+            o.slots[idx] = null;
+            o.wrong[idx] = false;
+            o.bank.push(removedId);
+            renderGuidedRightPane();
+          }
+        });
+
+        const btnSubmitOrder = document.getElementById("btnSubmitOrder");
+        if (btnSubmitOrder) {
+          btnSubmitOrder.addEventListener("click", handlePhase2OrderSubmit);
+        }
+
+        document.getElementById("btnNextQ").addEventListener("click", () => {
+          state.subStep = "O";
+          state.solved = false;
+          state.problem = buildCalculationProblem("p2");
+          initGuidedStepState();
+          renderCalcLeftPane();
+          renderGuidedRightPane();
+        });
+      }
+
+      function handlePhase2OrderSubmit() {
+        if (state.solved) return;
+        const o = state.p2Order;
+        const fb = document.getElementById("fbBanner");
+
+        if (o.slots.some(val => val === null)) {
+          fb.className = "feedback-banner error show";
+          fb.textContent = "Placera alla 5 steg i rutorna (1–5) innan du rättar.";
+          return;
+        }
+
+        let allCorrect = true;
+        for (let i = 0; i < 5; i++) {
+          if (o.slots[i] === i) {
+            o.locked[i] = true;
+            o.wrong[i] = false;
+          } else {
+            o.wrong[i] = true;
+            allCorrect = false;
+          }
+        }
+
+        if (allCorrect) {
+          state.solved = true;
+          state.consecutiveErrors = 0;
+          renderCalcLeftPane();
+          renderGuidedRightPane();
+
+          const newFb = document.getElementById("fbBanner");
+          newFb.className = "feedback-banner success show";
+          newFb.textContent = "Helt rätt! Nu har du koll på alla fem stegen och är redo för 3. Direkt.";
+          document.getElementById("btnNextQ").style.display = "inline-block";
+
+          if (state.progress.p2 < PHASE_TARGETS.p2) {
+            state.progress.p2++;
+          }
+          if (state.progress.p2 >= PHASE_TARGETS.p2 && !state.unlocked.p3) {
+            state.unlocked.p3 = true;
+            state.unlocked.p2b = true;
+            showMilestone("p3");
+          }
+          updateHeaderUI();
+          return;
+        }
+
+        renderCalcLeftPane();
+        renderGuidedRightPane();
+
+        const newFb = document.getElementById("fbBanner");
+        newFb.className = "feedback-banner error show";
+        if (o.slots[0] !== 0) {
+          newFb.textContent = "Steg som sitter rätt är låsta i grönt. Börja med att välja rätt formel som steg 1.";
+        } else if (o.slots.indexOf(3) > o.slots.indexOf(4)) {
+          newFb.textContent = "Steg som sitter rätt är låsta i grönt. Tänk på om vi avrundar svaret före eller efter vi lägger till enheten.";
+        } else {
+          newFb.textContent = "Steg som sitter rätt är låsta i grönt. Flytta eller byt plats på de rödmarkerade stegen.";
+        }
+        registerMistake();
+      }
+
       function wireGuidedHandlers() {
         const p = state.problem;
         const isStepO = state.subStep === "O";
@@ -2682,12 +3287,11 @@
           });
         }
 
-        const inpRadius = document.getElementById("inpRadius");
-        if (inpRadius) inpRadius.focus();
-        const inpCalcVal = document.getElementById("inpCalcVal");
-        if (inpCalcVal) inpCalcVal.focus();
-        const inpRoundVal = document.getElementById("inpRoundVal");
-        if (inpRoundVal) inpRoundVal.focus();
+        const focusIds = ["inpRadius", "inpScaffoldB", "inpScaffoldH", "inpScaffoldC", "inpCalcVal", "inpRoundVal"];
+        focusIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.focus();
+        });
 
         const btnSubmit = document.getElementById("btnSubmit");
         if (btnSubmit) {
@@ -2705,7 +3309,11 @@
         document.getElementById("btnNextQ").addEventListener("click", () => {
           state.subStep = "O";
           state.solved = false;
-          state.problem = buildCalculationProblem("p2");
+          if (state.progress.p2 === 5) {
+            state.problem = { subtype: "order_steps" };
+          } else {
+            state.problem = buildCalculationProblem("p2");
+          }
           initGuidedStepState();
           renderCalcLeftPane();
           renderGuidedRightPane();
@@ -2738,23 +3346,106 @@
           return;
         }
 
-        // Stage 2: Substitution check
+        // Scaffold Stage 2a: Base b
+        if (g.stage === "subst_b") {
+          const bVal = parseNum(document.getElementById("inpScaffoldB").value);
+          if (isNaN(bVal)) {
+            fb.className = "feedback-banner error show";
+            fb.textContent = "Skriv ett tal för basen b.";
+            return;
+          }
+          if (approxEq(bVal, p.b, 0.05)) {
+            state.consecutiveErrors = 0;
+            g.stage = "subst_h";
+            renderGuidedRightPane();
+          } else {
+            showDiagError("Titta längst ner på figuren för att hitta basen b.");
+          }
+          return;
+        }
+
+        // Scaffold Stage 2b: Height h
+        if (g.stage === "subst_h") {
+          const hVal = parseNum(document.getElementById("inpScaffoldH").value);
+          if (isNaN(hVal)) {
+            fb.className = "feedback-banner error show";
+            fb.textContent = "Skriv ett tal för höjden h.";
+            return;
+          }
+          if (approxEq(hVal, p.h, 0.05)) {
+            state.consecutiveErrors = 0;
+            g.stage = "subst";
+            renderGuidedRightPane();
+          } else {
+            showDiagError("Höjden h är den streckade linjen som bildar 90° vinkel mot basen.");
+          }
+          return;
+        }
+
+        // Scaffold Stage 2a for Circle: r or d
+        if (g.stage === "subst_c") {
+          const askVar = stepData.scaffoldType === "circle_d" ? "d" : "r";
+          const expected = askVar === "d" ? p.d : p.r;
+          const cVal = parseNum(document.getElementById("inpScaffoldC").value);
+          if (isNaN(cVal)) {
+            fb.className = "feedback-banner error show";
+            fb.textContent = `Skriv ett tal för ${askVar}.`;
+            return;
+          }
+          if (approxEq(cVal, expected, 0.05)) {
+            state.consecutiveErrors = 0;
+            g.stage = "subst";
+            renderGuidedRightPane();
+          } else {
+            showDiagError(askVar === "d"
+              ? "Diametern d är hela sträckan tvärs över cirkeln genom medelpunkten."
+              : "Radien r är sträckan från medelpunkten ut till cirkelns kant (halva diametern).");
+          }
+          return;
+        }
+
+        // Stage 2: Substitution check (triggers breakdown on wrong substitution!)
         if (g.stage === "subst") {
           const rawExpr = document.getElementById("inpSubst").value.trim();
           const evalVal = evaluateSubstitution(rawExpr);
-          if (isNaN(evalVal)) {
-            fb.className = "feedback-banner error show";
-            fb.textContent = "Skriv in en uträkning där du sätter in figurens tal i formeln (använd knapparna ·, π, /, ²).";
-            return;
-          }
-          if (approxEq(evalVal, stepData.calcRaw, 0.25)) {
+
+          if (!isNaN(evalVal) && approxEq(evalVal, stepData.calcRaw, 0.25)) {
             state.consecutiveErrors = 0;
             g.substText = rawExpr;
             g.stage = "calc";
             renderGuidedRightPane();
-          } else {
-            showDiagError("Kontrollera talen du satte in i formeln och jämför med figurens mått.");
+            return;
           }
+
+          if (!g.substScaffoldUsed) {
+            g.substScaffoldUsed = true;
+            registerMistake();
+            if (document.getElementById("lockOverlay").classList.contains("show")) return;
+
+            if (stepData.scaffoldType === "bh") {
+              g.stage = "subst_b";
+              renderGuidedRightPane();
+              const newFb = document.getElementById("fbBanner");
+              newFb.className = "feedback-banner error show";
+              newFb.textContent = "Insättningen stämde inte riktigt. Vi tar det steg för steg – börja med att läsa av basen b.";
+              return;
+            } else if (stepData.scaffoldType === "circle_d" || stepData.scaffoldType === "circle_r") {
+              g.stage = "subst_c";
+              renderGuidedRightPane();
+              const newFb = document.getElementById("fbBanner");
+              newFb.className = "feedback-banner error show";
+              newFb.textContent = "Insättningen stämde inte riktigt. Vi tar det steg för steg – börja med att läsa av måttet i figuren.";
+              return;
+            }
+          }
+
+          if (isNaN(evalVal)) {
+            fb.className = "feedback-banner error show";
+            fb.textContent = "Skriv ett uttryck med räknesätt (använd knapparna ·, π, /, ²), inte bara ett färdigt tal.";
+            return;
+          }
+
+          showDiagError("Kontrollera att du har satt in de avlästa måtten på rätt plats i formeln.");
           return;
         }
 
@@ -2769,7 +3460,6 @@
           }
 
           const expectedRaw = stepData.calcRaw ?? (isStepO ? p.ansO : p.ansA);
-          // Accept either 3.14-based or Math.PI-based decimal output (or already rounded integer)
           const rawPi314 = p.isCircle
             ? (isStepO ? 3.14 * p.d : 3.14 * p.r * p.r)
             : expectedRaw;
@@ -2846,13 +3536,21 @@
           fb.textContent = `Rätt! Omkretsen O = ${fmt(p.ansO)} cm. Nu räknar vi ut arean på samma figur.`;
           document.getElementById("btnNextStep").style.display = "inline-block";
         } else {
-          fb.className = "feedback-banner success show";
-          fb.textContent = `Helt rätt! O = ${fmt(p.ansO)} cm och A = ${fmt(p.ansA)} cm².`;
-          document.getElementById("btnNextQ").style.display = "inline-block";
-
           if (state.progress.p2 < PHASE_TARGETS.p2) {
             state.progress.p2++;
           }
+          const nextBtn = document.getElementById("btnNextQ");
+          if (state.progress.p2 === 5) {
+            fb.className = "feedback-banner success show";
+            fb.textContent = `Helt rätt! O = ${fmt(p.ansO)} cm och A = ${fmt(p.ansA)} cm². Nu återstår bara en sammanfattande fråga (6/6)!`;
+            nextBtn.textContent = "Gå till sammanfattning (6/6) →";
+          } else {
+            fb.className = "feedback-banner success show";
+            fb.textContent = `Helt rätt! O = ${fmt(p.ansO)} cm och A = ${fmt(p.ansA)} cm².`;
+            nextBtn.textContent = "Nästa figur →";
+          }
+          nextBtn.style.display = "inline-block";
+
           if (state.progress.p2 >= PHASE_TARGETS.p2 && !state.unlocked.p3) {
             state.unlocked.p3 = true;
             state.unlocked.p2b = true;
@@ -2962,7 +3660,6 @@
         const expectedVal = isStepO ? p.ansO : p.ansA;
         const expectedUnit = isStepO ? "cm" : "cm²";
 
-        // Circle rounding check: if student entered unrounded decimal or off-by-1 rounding error
         if (p.isCircle) {
           const rawVal = stepData.calcRaw;
           const isUnrounded = !Number.isInteger(val) && Math.abs(val - rawVal) < 0.6;
@@ -3016,7 +3713,6 @@
           return;
         }
 
-        // Swapped Area/Omkrets
         if (isStepO && approxEq(val, p.ansA, p.tol)) {
           showDiagError("Det där är figurens area (ytan inuti). Nu ska du räkna ut omkretsen (ytterkanten).");
           return;
@@ -3026,13 +3722,11 @@
           return;
         }
 
-        // Triangle traps
         if (!isStepO && p.subtype.startsWith("tri_") && approxEq(val, p.traps.forgotDiv2, p.tol)) {
           showDiagError("Kom ihåg att dividera med 2: A = (b · h) / 2.");
           return;
         }
 
-        // Circle traps
         if (p.subtype.startsWith("circle_")) {
           if (!isStepO && approxEq(val, p.traps.usedDinArea, 1.0)) {
             showDiagError("I A = πr² är r radien (halva diametern).");
@@ -3162,13 +3856,15 @@
         state.subStep = "O";
         updateHeaderUI();
 
-        if (tab === "intro") {
-          renderIntroWorkspace();
-        } else if (tab === "p1") {
+        if (tab === "p1") {
           state.problem = buildPhase1Problem();
           renderPhase1Workspace();
         } else if (tab === "p2") {
-          state.problem = buildCalculationProblem("p2");
+          if (state.progress.p2 === 5) {
+            state.problem = { subtype: "order_steps" };
+          } else {
+            state.problem = buildCalculationProblem("p2");
+          }
           initGuidedStepState();
           renderCalcLeftPane();
           renderGuidedRightPane();
@@ -3274,9 +3970,7 @@
         // Silent Teacher Shortcut: Shift + F (skip to fresh problem)
         if (e.shiftKey && e.key.toUpperCase() === "F") {
           e.preventDefault();
-          if (state.activeTab !== "intro") {
-            switchTab(state.activeTab);
-          }
+          switchTab(state.activeTab);
           return;
         }
 
@@ -3313,6 +4007,7 @@
           const nextBtn = document.getElementById("btnNextQ");
           const nextP2b = document.getElementById("btnNextP2b");
           const subBtn = document.getElementById("btnSubmit");
+          const subOrderBtn = document.getElementById("btnSubmitOrder");
           const subP2b = document.getElementById("btnSubmitP2b");
 
           if (nextStepBtn && nextStepBtn.style.display !== "none") {
@@ -3327,6 +4022,9 @@
           } else if (subBtn && !subBtn.disabled) {
             e.preventDefault();
             subBtn.click();
+          } else if (subOrderBtn && !subOrderBtn.disabled) {
+            e.preventDefault();
+            subOrderBtn.click();
           } else if (subP2b && !subP2b.disabled) {
             e.preventDefault();
             subP2b.click();
@@ -3338,7 +4036,7 @@
          INITIALIZE APP
       ========================================================= */
       updateHeaderUI();
-      switchTab("intro");
+      switchTab("p1");
     })();
   </script>
 </body>
